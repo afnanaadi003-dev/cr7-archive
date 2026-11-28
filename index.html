@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRISTIANO RONALDO — The Flowery Football Universe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       THEME TOKENS: OBSIDIAN NOIR (BLACK) & ALABASTER EDITORIAL (WHITE)
+       ========================================================================== */
+    :root[data-theme="dark"] {
+      --bg-primary: #070708;
+      --bg-secondary: #0f0f12;
+      --bg-card: #131317;
+      --bg-card-hover: #1b1b21;
+      --text-primary: #f5f5f3;
+      --text-secondary: #b0b0b8;
+      --text-muted: #6e6e7a;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.28);
+      --accent-invert-bg: #f5f5f3;
+      --accent-invert-text: #070708;
+      --floral-stroke: rgba(255, 255, 255, 0.14);
+      --glass-bg: rgba(7, 7, 8, 0.84);
+      --shadow-elevated: 0 24px 60px -12px rgba(0, 0, 0, 0.85);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #faf9f6;
+      --bg-secondary: #f1efe9;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f5f3ed;
+      --text-primary: #0b0b0d;
+      --text-secondary: #3f3f46;
+      --text-muted: #71717a;
+      --border-subtle: rgba(11, 11, 13, 0.12);
+      --border-strong: rgba(11, 11, 13, 0.30);
+      --accent-invert-bg: #0b0b0d;
+      --accent-invert-text: #faf9f6;
+      --floral-stroke: rgba(11, 11, 13, 0.12);
+      --glass-bg: rgba(250, 249, 246, 0.86);
+      --shadow-elevated: 0 24px 60px -12px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .theme-bg-primary { background-color: var(--bg-primary); }
+    .theme-bg-secondary { background-color: var(--bg-secondary); }
+    .theme-bg-card { background-color: var(--bg-card); }
+    .theme-bg-card:hover { background-color: var(--bg-card-hover); }
+    .theme-text-primary { color: var(--text-primary); }
+    .theme-text-secondary { color: var(--text-secondary); }
+    .theme-text-muted { color: var(--text-muted); }
+    .theme-border { border-color: var(--border-subtle); }
+    .theme-border-strong { border-color: var(--border-strong); }
+    .theme-invert {
+      background-color: var(--accent-invert-bg);
+      color: var(--accent-invert-text);
+    }
+    .theme-glass {
+      background-color: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Botanical & Celestial Football Filigree Background Pattern */
+    .floral-universe-bg {
+      background-image: radial-gradient(circle at 20% 20%, var(--floral-stroke) 1px, transparent 1px),
+                        radial-gradient(circle at 80% 70%, var(--floral-stroke) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Slow Celestial Orbit Rotation */
+    @keyframes orbitSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes orbitReverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .animate-orbit { animation: orbitSlow 55s linear infinite; }
+    .animate-orbit-reverse { animation: orbitReverse 75s linear infinite; }
+
+    /* Audio Equalizer Bars */
+    @keyframes eqPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 18px; }
+    }
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      background-color: currentColor;
+      border-radius: 9999px;
+    }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqPulse 0.7s ease-in-out infinite; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqPulse 0.5s ease-in-out 0.15s infinite; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqPulse 0.8s ease-in-out 0.3s infinite; }
+    .eq-playing .eq-bar:nth-child(4) { animation: eqPulse 0.6s ease-in-out 0.1s infinite; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 999px; }
+
+    /* Section Ornamental Divider */
+    .floral-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem auto;
+    }
+    .floral-divider::before,
+    .floral-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      max-width: 180px;
+      background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="floral-universe-bg antialiased selection:bg-neutral-500 selection:text-white">
+
+  <!-- ========================================================================
+       STICKY GLASSMORPHIC TOP NAVIGATION + AUDIO + THEME TOGGLE
+       ======================================================================== -->
+  <header class="sticky top-0 z-50 theme-glass border-b theme-border">
+    <!-- Reading Progress Bar -->
+    <div id="scroll-progress" class="h-[2px] theme-invert w-0 transition-all duration-150"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Crest -->
+      <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-full border theme-border-strong flex items-center justify-center relative overflow-hidden">
+          <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="18" cy="18" r="15" stroke-dasharray="2 2"/>
+            <polygon points="18,10 25,15 22,23 14,23 11,15" />
+            <path d="M18 3 C19.5 7, 16.5 7, 18 10 M18 33 C19.5 29, 16.5 29, 18 26 M3 18 C7 19.5, 7 16.5, 11 18 M33 18 C29 19.5, 29 16.5, 25 18"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold tracking-widest text-sm sm:text-base block leading-none">CR7 ARCHIVE</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] theme-text-muted hidden sm:block">Flowery Football Universe</span>
+        </div>
+      </a>
+
+      <!-- Quick Jump Links (Desktop) -->
+      <nav class="hidden xl:flex items-center gap-5 text-xs uppercase tracking-widest font-medium theme-text-secondary">
+        <a href="#biography" class="hover:opacity-100 opacity-75">Biography</a>
+        <a href="#struggles" class="hover:opacity-100 opacity-75">Struggles</a>
+        <a href="#goals" class="hover:opacity-100 opacity-75">Goals</a>
+        <a href="#philosophy" class="hover:opacity-100 opacity-75">Philosophy</a>
+        <a href="#matches" class="hover:opacity-100 opacity-75">12 Matches</a>
+        <a href="#king" class="hover:opacity-100 opacity-75">King Why?</a>
+        <a href="#thoughts" class="hover:opacity-100 opacity-75">120 Thoughts</a>
+        <a href="#family" class="hover:opacity-100 opacity-75">Family</a>
+        <a href="#kingdom" class="hover:opacity-100 opacity-75">Kingdom</a>
+        <a href="#records" class="hover:opacity-100 opacity-75">100 Records</a>
+      </nav>
+
+      <!-- Controls: Pexels Ambient Soundtrack & Theme Switcher -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Ambient Audio Controller -->
+        <div class="flex items-center gap-1.5 rounded-full border theme-border px-2.5 py-1.5 theme-bg-card">
+          <button id="music-toggle-btn" onclick="toggleMusic()" aria-label="Play or pause ambient music" class="flex items-center gap-2 text-xs font-medium px-1.5 py-0.5 rounded-full hover:opacity-80 cursor-pointer">
+            <span id="music-icon">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <div id="eq-bars" class="flex items-end gap-[2px] h-4">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+          </button>
+          <select id="track-selector" onchange="changeTrack(this.value)" aria-label="Select ambient soundtrack" class="bg-transparent text-[11px] font-medium theme-text-secondary focus:outline-none cursor-pointer pr-1 max-w-[115px] sm:max-w-[145px] truncate">
+            <option value="0" class="bg-neutral-900 text-white">Pexels: Madeira Dawn</option>
+            <option value="1" class="bg-neutral-900 text-white">Pexels: Bernabéu Nocturne</option>
+            <option value="2" class="bg-neutral-900 text-white">Pexels: Eternal Crown</option>
+          </select>
+        </div>
+
+        <!-- Black & White Theme Toggle -->
+        <button id="theme-toggle-btn" onclick="toggleTheme()" class="flex items-center gap-2 rounded-full border theme-border-strong px-3 py-1.5 text-xs font-semibold tracking-wider uppercase theme-invert hover:opacity-90 cursor-pointer">
+          <span id="theme-icon">☀</span>
+          <span id="theme-label" class="hidden sm:inline">White Mode</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" aria-label="Open section drawer" class="xl:hidden p-2 rounded-full border theme-border theme-bg-card">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden xl:hidden border-t theme-border theme-bg-secondary px-4 py-4">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs uppercase tracking-wider font-medium">
+        <a href="#biography" onclick="toggleMobileMenu()" class="p-2 rounded-lg border theme-border">I. Biography</a>
+        <a href="#struggles" onclick="toggleMobileMenu()" class="p-2 rounded-lg border theme-border">II. Struggling Days</a>
+        <a href="#goals" onclick="toggleMobileMenu()" class="p-2 rounded-lg border theme-border">III. His Goals</a>
+        <a href="#philosophy" onclick="toggleMobileMenu()" class="p-2 rounded-lg border theme-border">IV. Make Heaven</a>
+        <a href="#awards" onclick="toggleMobileMenu()" class="p-2 rounded-lg border theme-border">V. Awards</a>
+        <a href="#matches" onclick="toggleMobileMenu()" class="p-2 rounded-lg border theme-border">VI. Best 12 Matches</a>
+        <a href="#king" onclick="toggleMobileMenu()" class="p-2 rounded-lg border theme-border">VII. King Why?</a>
+        <a href="#thoughts" onclick="toggleMobileMenu()" class="p-2 rounded-lg border theme-border">VIII. 120 Thoughts</a>
+        <a href="#family" onclick="toggleMobileMenu()" class="p-2 rounded-lg border theme-border">IX. Family Tree</a>
+        <a href="#kingdom" onclick="toggleMobileMenu()" class="p-2 rounded-lg border theme-border">X. His Kingdom</a>
+        <a href="#records" onclick="toggleMobileMenu()" class="p-2 rounded-lg border theme-border">XI. 100 Records</a>
+        <a href="#youth" onclick="toggleMobileMenu()" class="p-2 rounded-lg border theme-border">XII. Youth & No.1 Fame</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO SECTION: THE FLOWERY FOOTBALL UNIVERSE
+       ======================================================================== -->
+  <section id="hero" class="relative min-h-[92vh] flex items-center justify-center overflow-hidden py-16 px-4 sm:px-6 lg:px-8 border-b theme-border">
+    <!-- Decorative Celestial Floral-Football SVG Mandala -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-25">
+      <svg class="w-[640px] h-[640px] sm:w-[880px] sm:h-[880px] animate-orbit" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="0.8">
+        <circle cx="300" cy="300" r="280" stroke-dasharray="4 6"/>
+        <circle cx="300" cy="300" r="230"/>
+        <circle cx="300" cy="300" r="180" stroke-dasharray="10 4"/>
+        <!-- Geometric Football Hexagon/Pentagon Web -->
+        <polygon points="300,120 456,210 456,390 300,480 144,390 144,210" />
+        <polygon points="300,150 430,225 430,375 300,450 170,375 170,225" stroke-dasharray="3 3"/>
+        <!-- Botanical Rose Petals Radiating Outward -->
+        <g id="hero-petals">
+          <path d="M300 20 C330 80, 330 120, 300 150 C270 120, 270 80, 300 20 Z"/>
+          <path d="M300 580 C330 520, 330 480, 300 450 C270 480, 270 520, 300 580 Z"/>
+          <path d="M20 300 C80 270, 120 270, 150 300 C120 330, 80 330, 20 300 Z"/>
+          <path d="M580 300 C520 270, 480 270, 450 300 C480 330, 520 330, 580 300 Z"/>
+          <path d="M102 102 C160 120, 190 150, 200 200 C150 190, 120 160, 102 102 Z"/>
+          <path d="M498 498 C440 480, 410 450, 400 400 C450 410, 480 440, 498 498 Z"/>
+          <path d="M498 102 C480 160, 450 190, 400 200 C410 150, 440 120, 498 102 Z"/>
+          <path d="M102 498 C120 440, 150 410, 200 400 C190 450, 160 480, 102 498 Z"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto text-center">
+      <!-- Botanical Emblem Badge -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border theme-border-strong theme-bg-card mb-6">
+        <span class="w-2 h-2 rounded-full theme-invert animate-ping"></span>
+        <span class="text-[11px] uppercase tracking-[0.28em] font-semibold">Funchal • Lisbon • Manchester • Madrid • Turin • Riyadh</span>
+      </div>
+
+      <!-- Monumental Editorial Title -->
+      <h1 class="font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[0.95] mb-6">
+        CRISTIANO<br/>
+        <span class="font-serif italic font-normal tracking-normal text-3xl sm:text-5xl md:text-6xl block mt-2">
+          The Flowery Football Universe
+        </span>
+      </h1>
+
+      <!-- Signature Manifesto Quote -->
+      <blockquote class="max-w-2xl mx-auto my-8 p-6 rounded-2xl border theme-border-strong theme-bg-card shadow-2xl">
+        <p class="font-serif italic text-2xl sm:text-3xl leading-snug">
+          “If you love me, then you love yourself — make heaven.”
+        </p>
+        <footer class="mt-3 text-xs uppercase tracking-[0.25em] theme-text-muted">
+          — CR7 Eternal Creed • Obsidian & Alabaster Edition
+        </footer>
+      </blockquote>
+
+      <!-- Live Career Ticker Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mt-10">
+        <div class="p-4 sm:p-5 rounded-2xl border theme-border theme-bg-card">
+          <div class="font-display font-bold text-3xl sm:text-4xl">924+</div>
+          <div class="text-xs uppercase tracking-widest theme-text-muted mt-1">Official Career Goals</div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl border theme-border theme-bg-card">
+          <div class="font-display font-bold text-3xl sm:text-4xl">5×</div>
+          <div class="text-xs uppercase tracking-widest theme-text-muted mt-1">Ballon d'Or Winner</div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl border theme-border theme-bg-card">
+          <div class="font-display font-bold text-3xl sm:text-4xl">140</div>
+          <div class="text-xs uppercase tracking-widest theme-text-muted mt-1">UCL All-Time Goals</div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl border theme-border theme-bg-card">
+          <div class="font-display font-bold text-3xl sm:text-4xl">1B+</div>
+          <div class="text-xs uppercase tracking-widest theme-text-muted mt-1">Global Followers (No.1)</div>
+        </div>
+      </div>
+
+      <!-- Hero Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-10">
+        <a href="#thoughts" class="px-6 py-3.5 rounded-full theme-invert font-semibold text-xs uppercase tracking-widest hover:opacity-90">
+          Explore 120 Thoughts
+        </a>
+        <a href="#records" class="px-6 py-3.5 rounded-full border theme-border-strong theme-bg-card font-semibold text-xs uppercase tracking-widest hover:opacity-80">
+          100 Guinness & World Records
+        </a>
+        <button onclick="toggleMusic()" class="px-6 py-3.5 rounded-full border theme-border theme-bg-card font-semibold text-xs uppercase tracking-widest flex items-center gap-2 cursor-pointer">
+          <span>♫ Ambient Suite</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION I: HIS BIOGRAPHY & CHRONOLOGICAL ODYSSEY
+       ======================================================================== -->
+  <section id="biography" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b theme-border">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">Chapter I • Genesis to Immortality</span>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">His Biography</h2>
+      <div class="floral-divider"><span>❀ ⚽ ❀</span></div>
+      <p class="theme-text-secondary text-sm sm:text-base leading-relaxed">
+        Born on February 5, 1985, in the steep hillside parish of Santo António, Funchal, Madeira, Cristiano Ronaldo dos Santos Aveiro transformed from a boy kicking rolled-up socks in cobblestone alleys into the most prolific and transcendent athlete in human history.
+      </p>
+    </div>
+
+    <!-- Interactive Era Filter -->
+    <div id="bio-timeline" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Populated via JS for clean interactivity -->
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION II: HIS STRUGGLING DAYS — HOW, WHERE, WHAT, SHOULD?
+       ======================================================================== -->
+  <section id="struggles" class="py-20 px-4 sm:px-6 lg:px-8 theme-bg-secondary border-b theme-border">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">Chapter II • Forged in Fire</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">His Struggling Days</h2>
+        <p class="font-serif italic text-xl sm:text-2xl theme-text-secondary mt-2">
+          How • Where • What • Should
+        </p>
+        <div class="floral-divider"><span>✿ ⚽ ✿</span></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+        <!-- HOW -->
+        <div class="p-7 rounded-3xl border theme-border-strong theme-bg-card relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full theme-invert text-xs font-bold tracking-widest uppercase">01 • HOW</span>
+            <span class="font-serif italic text-lg theme-text-muted">Endurance & Alchemy</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl mb-3">How He Survived & Turned Pain Into Fuel</h3>
+          <p class="theme-text-secondary text-sm leading-relaxed mb-4">
+            At age 12, Cristiano left his mother Maria Dolores and his island behind, crying every single night in Lisbon because nobody understood his thick Madeiran accent. Bullied by older academy boys and mocked for poverty, he refused to quit. He tied ankle weights to his legs at midnight, raced moving cars in Lisbon to sharpen his burst speed, and begged McDonald's workers near the stadium for leftover burgers after late training sessions.
+          </p>
+          <div class="p-3.5 rounded-xl border theme-border text-xs font-medium theme-text-primary">
+            Key Mechanism: Emotional transmutation — converting homesickness and ridicule into 4 extra hours of solitary ball mastery every night.
+          </div>
+        </div>
+
+        <!-- WHERE -->
+        <div class="p-7 rounded-3xl border theme-border-strong theme-bg-card relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full theme-invert text-xs font-bold tracking-widest uppercase">02 • WHERE</span>
+            <span class="font-serif italic text-lg theme-text-muted">The Crucibles</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl mb-3">Where The Legend Was Tempered</h3>
+          <ul class="space-y-2.5 text-sm theme-text-secondary">
+            <li class="flex items-start gap-2.5">
+              <span class="font-bold theme-text-primary">• Quinta do Falcão, Santo António (Madeira):</span>
+              <span>A cramped tin-roofed house where he shared a single room with his three siblings, surrounded by steep hills that built his explosive leg power.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-bold theme-text-primary">• Estádio José Alvalade Dormitories (Lisbon):</span>
+              <span>Sparsely furnished boarding rooms beneath the stadium stands where he lived alone at 12 without family support.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-bold theme-text-primary">• Lisbon Municipal Streets:</span>
+              <span>Sweeping streets alongside sanitation workers to earn pocket money and stay humble while pursuing his Sporting CP dream.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- WHAT -->
+        <div class="p-7 rounded-3xl border theme-border-strong theme-bg-card relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full theme-invert text-xs font-bold tracking-widest uppercase">03 • WHAT</span>
+            <span class="font-serif italic text-lg theme-text-muted">The Sacrifices</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl mb-3">What He Endured & Sacrificed</h3>
+          <p class="theme-text-secondary text-sm leading-relaxed mb-4">
+            At 15, doctors diagnosed him with <strong>tachycardia</strong>—a racing heart condition that threatened to end his career before it began. He underwent laser heart surgery and returned to training just days later. He sacrificed a normal teenage social life, endured his father José Dinis Aveiro's battle with alcoholism (losing him at age 20), and bore the crushing weight of being his family's sole financial hope.
+          </p>
+          <div class="p-3.5 rounded-xl border theme-border text-xs font-medium theme-text-primary">
+            Price Paid: Zero childhood leisure, invasive heart surgery at 15, and total abstinence from alcohol, sugar, and shortcuts for 20+ years.
+          </div>
+        </div>
+
+        <!-- SHOULD -->
+        <div class="p-7 rounded-3xl border theme-border-strong theme-bg-card relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full theme-invert text-xs font-bold tracking-widest uppercase">04 • SHOULD</span>
+            <span class="font-serif italic text-lg theme-text-muted">Your Blueprint</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl mb-3">What You Should Do With This Blueprint</h3>
+          <ul class="space-y-2.5 text-sm theme-text-secondary">
+            <li class="flex items-start gap-2">
+              <span class="font-bold theme-text-primary">1.</span>
+              <span><strong>Never apologize for your hunger:</strong> Embrace obsession when others call you crazy.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="font-bold theme-text-primary">2.</span>
+              <span><strong>Weaponize rejection:</strong> Every doubter is free electricity for your engine.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="font-bold theme-text-primary">3.</span>
+              <span><strong>Outwork your genetic ceiling:</strong> Show up first, leave last, and audit your habits daily.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="font-bold theme-text-primary">4.</span>
+              <span><strong>Protect your temple:</strong> Treat sleep, hydration, and nutrition as sacred rituals.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION III: HIS GOALS — INTERACTIVE BREAKDOWN & VISUALIZER
+       ======================================================================== -->
+  <section id="goals" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b theme-border">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">Chapter III • Mathematical Perfection</span>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">His Goals Universe</h2>
+      <div class="floral-divider"><span>⚽ ❁ ⚽</span></div>
+      <p class="theme-text-secondary text-sm sm:text-base">
+        The highest official goalscorer in the history of world football. Filter by Club/Nation or Anatomy of Finish to inspect his clinical symmetry.
+      </p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="flex justify-center gap-2 mt-8">
+      <button onclick="renderGoalsView('clubs')" id="goal-tab-clubs" class="px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold theme-invert cursor-pointer">
+        By Club & Country
+      </button>
+      <button onclick="renderGoalsView('anatomy')" id="goal-tab-anatomy" class="px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold border theme-border theme-bg-card cursor-pointer">
+        Anatomy of Goals
+      </button>
+      <button onclick="renderGoalsView('competitions')" id="goal-tab-competitions" class="px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold border theme-border theme-bg-card cursor-pointer">
+        Major Competitions
+      </button>
+    </div>
+
+    <div id="goals-container" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION IV: PHILOSOPHIES & 'MAKE HEAVEN' MANIFESTO
+       ======================================================================== -->
+  <section id="philosophy" class="py-20 px-4 sm:px-6 lg:px-8 theme-bg-secondary border-b theme-border">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">Chapter IV • The Inner Architecture</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">Philosophies & Make Heaven</h2>
+        <div class="floral-divider"><span>❀ ♛ ❀</span></div>
+      </div>
+
+      <!-- Centerpiece Featured Philosophy Banner -->
+      <div class="mt-10 p-8 sm:p-12 rounded-3xl border-2 theme-border-strong theme-bg-card text-center relative overflow-hidden">
+        <svg class="w-40 h-40 mx-auto mb-4 opacity-80" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="60" cy="60" r="52" stroke-dasharray="3 3"/>
+          <polygon points="60,26 88,46 77,80 43,80 32,46"/>
+          <path d="M60 8 C66 20, 54 20, 60 26 M60 112 C66 100, 54 100, 60 94 M8 60 C20 66, 20 54, 32 60 M112 60 C100 66, 100 54, 88 60"/>
+          <circle cx="60" cy="56" r="8"/>
+        </svg>
+        <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">The Supreme Axiom</span>
+        <h3 class="font-serif italic font-bold text-3xl sm:text-5xl mt-3 max-w-3xl mx-auto leading-tight">
+          “If you love me, then you love yourself — make heaven.”
+        </h3>
+        <p class="max-w-2xl mx-auto mt-5 text-sm sm:text-base theme-text-secondary leading-relaxed">
+          To admire Cristiano Ronaldo is not passive worship—it is a mirror held up to your own dormant greatness. Loving his standard means loving your own potential enough to refuse mediocrity, conquer your weaknesses, and construct a personal heaven of excellence, dignity, and purpose right here on earth.
+        </p>
+      </div>
+
+      <!-- 4 Core Philosophical Pillars -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+        <div class="p-6 rounded-2xl border theme-border theme-bg-card">
+          <div class="font-display font-bold text-lg mb-2">I. Talent Without Work Is Nothing</div>
+          <p class="text-xs sm:text-sm theme-text-secondary leading-relaxed">
+            Natural gift is merely the entry ticket. Daily repetition under fatigue is what separates an admired prospect from an eternal icon.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl border theme-border theme-bg-card">
+          <div class="font-display font-bold text-lg mb-2">II. Your Love Makes Me Strong, Your Hate Unstoppable</div>
+          <p class="text-xs sm:text-sm theme-text-secondary leading-relaxed">
+            Hostile stadiums, jeers, and skepticism are harvested as pure psychological octane. Adversity is never an excuse; it is an invitation.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl border theme-border theme-bg-card">
+          <div class="font-display font-bold text-lg mb-2">III. Compete Only With Yesterday's Self</div>
+          <p class="text-xs sm:text-sm theme-text-secondary leading-relaxed">
+            True greatness is not measured by temporary rivals, but by refusing to let your 39-year-old self fall behind your 25-year-old hunger.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl border theme-border theme-bg-card">
+          <div class="font-display font-bold text-lg mb-2">IV. Biological Reverence</div>
+          <p class="text-xs sm:text-sm theme-text-secondary leading-relaxed">
+            Five 90-minute polyphasic sleep cycles, cryotherapy, clean whole foods, and zero toxins—honoring the body as the vessel of destiny.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION V: HIS AWARDS & TROPHY CABINET
+       ======================================================================== -->
+  <section id="awards" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b theme-border">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">Chapter V • The Silverware Sanctuary</span>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">His Awards & Honors</h2>
+      <div class="floral-divider"><span>🏆 ❀ 🏆</span></div>
+    </div>
+
+    <div id="awards-grid" class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+      <!-- Populated via JS -->
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION VI: FEATURED BEST 12 MATCHES (WITH TACTICAL REPORT MODAL)
+       ======================================================================== -->
+  <section id="matches" class="py-20 px-4 sm:px-6 lg:px-8 theme-bg-secondary border-b theme-border">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">Chapter VI • Symphonies on Grass</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">Featured Best 12 Matches</h2>
+        <div class="floral-divider"><span>⚽ ✿ ⚽</span></div>
+        <p class="theme-text-secondary text-sm sm:text-base">
+          Twelve immortal nights when Cristiano Ronaldo bent reality, defied elimination, and etched masterpieces into football folklore. Click any match for the full tactical dossier.
+        </p>
+      </div>
+
+      <div id="matches-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated with all 12 iconic matches -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION VII: HIS LEGACIES & 'KING OF FOOTBALL — WHY?'
+       ======================================================================== -->
+  <section id="king" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b theme-border">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">Chapter VII • The Sovereign Verdict</span>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">His Legacies & King of Football — Why?</h2>
+      <div class="floral-divider"><span>♛ ❀ ♛</span></div>
+      <p class="theme-text-secondary text-sm sm:text-base">
+        Why does the crown of football rest unmistakably upon Cristiano Ronaldo? Six objective, unassailable pillars of his legacy.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+      <div class="p-6 rounded-2xl border theme-border-strong theme-bg-card">
+        <span class="text-xs font-bold uppercase tracking-widest theme-text-muted">Reason 01</span>
+        <h3 class="font-display font-bold text-xl mt-1 mb-2">Conqueror of Three Major Leagues</h3>
+        <p class="text-sm theme-text-secondary leading-relaxed">
+          The only player in history to win the League Title, Domestic Cup, Super Cup, Golden Boot, and Player of the Year across England (Premier League), Spain (La Liga), and Italy (Serie A).
+        </p>
+      </div>
+      <div class="p-6 rounded-2xl border theme-border-strong theme-bg-card">
+        <span class="text-xs font-bold uppercase tracking-widest theme-text-muted">Reason 02</span>
+        <h3 class="font-display font-bold text-xl mt-1 mb-2">Mr. UEFA Champions League</h3>
+        <p class="text-sm theme-text-secondary leading-relaxed">
+          All-time top scorer (140 goals), most assists (42), most knockout goals (67), most finals scored in (4), and 5 Champions League crowns—owning club football's hardest arena.
+        </p>
+      </div>
+      <div class="p-6 rounded-2xl border theme-border-strong theme-bg-card">
+        <span class="text-xs font-bold uppercase tracking-widest theme-text-muted">Reason 03</span>
+        <h3 class="font-display font-bold text-xl mt-1 mb-2">The Ultimate Clutch Gene</h3>
+        <p class="text-sm theme-text-secondary leading-relaxed">
+          66 career hat-tricks, countless 90th-minute winners, and single-handed knockout comebacks against Wolfsburg, Atlético Madrid, Spain, and Sweden when pressure paralyzed everyone else.
+        </p>
+      </div>
+      <div class="p-6 rounded-2xl border theme-border-strong theme-bg-card">
+        <span class="text-xs font-bold uppercase tracking-widest theme-text-muted">Reason 04</span>
+        <h3 class="font-display font-bold text-xl mt-1 mb-2">National Savior of Portugal</h3>
+        <p class="text-sm theme-text-secondary leading-relaxed">
+          Before CR7, Portugal had zero major international trophies. He delivered Euro 2016 and the 2019 UEFA Nations League while becoming the highest international scorer in men's football history (135+ goals).
+        </p>
+      </div>
+      <div class="p-6 rounded-2xl border theme-border-strong theme-bg-card">
+        <span class="text-xs font-bold uppercase tracking-widest theme-text-muted">Reason 05</span>
+        <h3 class="font-display font-bold text-xl mt-1 mb-2">Complete Weaponry</h3>
+        <p class="text-sm theme-text-secondary leading-relaxed">
+          150+ left-footed goals, 150+ headers (2.93m vertical leap), 64+ knuckleball free-kicks, 40-yard rockets, and acrobatic bicycle kicks—zero weaknesses in his offensive arsenal.
+        </p>
+      </div>
+      <div class="p-6 rounded-2xl border theme-border-strong theme-bg-card">
+        <span class="text-xs font-bold uppercase tracking-widest theme-text-muted">Reason 06</span>
+        <h3 class="font-display font-bold text-xl mt-1 mb-2">Two Decades at the Zenith</h3>
+        <p class="text-sm theme-text-secondary leading-relaxed">
+          Scoring in 5 consecutive FIFA World Cups (2006–2022) and maintaining world-leading goal tallies well into his late 30s and 40th year—redefining human athletic aging.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION VIII: HIS THOUGHTS — 120 QUOTES SLIDER (WITH IMAGE UNDER THOUGHTS)
+       ======================================================================== -->
+  <section id="thoughts" class="py-20 px-4 sm:px-6 lg:px-8 theme-bg-secondary border-b theme-border">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">Chapter VIII • The Oracle's Codex</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">His Thoughts — 120 Reflections</h2>
+        <div class="floral-divider"><span>❀ ✒ ❀</span></div>
+        <p class="theme-text-secondary text-sm">
+          Navigate through all 120 philosophies, reflections, and battle cries—paired with a bespoke black-and-white Flowery Football visual composition beneath each thought.
+        </p>
+      </div>
+
+      <!-- Category & Jump Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-8">
+        <button onclick="filterThoughts('ALL')" data-tcat="ALL" class="thought-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider theme-invert cursor-pointer">All (120)</button>
+        <button onclick="filterThoughts('Mindset')" data-tcat="Mindset" class="thought-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border theme-border theme-bg-card cursor-pointer">Mindset</button>
+        <button onclick="filterThoughts('Hard Work')" data-tcat="Hard Work" class="thought-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border theme-border theme-bg-card cursor-pointer">Hard Work</button>
+        <button onclick="filterThoughts('Self-Love & Heaven')" data-tcat="Self-Love & Heaven" class="thought-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border theme-border theme-bg-card cursor-pointer">Self-Love & Heaven</button>
+        <button onclick="filterThoughts('Victory & Legacy')" data-tcat="Victory & Legacy" class="thought-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border theme-border theme-bg-card cursor-pointer">Victory & Legacy</button>
+        <button onclick="filterThoughts('Adversity')" data-tcat="Adversity" class="thought-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border theme-border theme-bg-card cursor-pointer">Adversity</button>
+      </div>
+
+      <!-- Main Thought Slider Card -->
+      <div class="mt-8 rounded-3xl border-2 theme-border-strong theme-bg-card overflow-hidden shadow-2xl">
+        <!-- Top Bar of Slider -->
+        <div class="px-6 py-4 border-b theme-border flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="thought-number" class="px-3 py-1 rounded-full theme-invert text-xs font-bold tracking-widest">THOUGHT #001 / 120</span>
+            <span id="thought-category-badge" class="text-xs uppercase tracking-widest theme-text-muted font-semibold">Mindset</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleThoughtAutoplay()" id="thought-autoplay-btn" class="px-3 py-1 rounded-full border theme-border text-xs font-medium hover:opacity-80 cursor-pointer">
+              ▶ Auto-Slide
+            </button>
+            <input type="number" id="thought-jump-input" min="1" max="120" placeholder="Jump #1-120" onchange="jumpToThought(this.value)" class="w-28 px-2.5 py-1 rounded-full border theme-border bg-transparent text-xs text-center focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Quote Display Area -->
+        <div class="p-8 sm:p-12 text-center min-h-[210px] flex flex-col items-center justify-center">
+          <p id="thought-text" class="font-serif italic text-2xl sm:text-4xl leading-snug max-w-3xl">
+            “If you love me, then you love yourself — make heaven.”
+          </p>
+          <span id="thought-context" class="mt-4 text-xs uppercase tracking-[0.25em] theme-text-muted">
+            — Cristiano Ronaldo • Eternal Philosophy
+          </span>
+        </div>
+
+        <!-- CURATED HIGH-CONTRAST IMAGE DIRECTLY UNDER THOUGHTS -->
+        <div class="px-6 pb-6">
+          <div class="relative rounded-2xl overflow-hidden border theme-border-strong aspect-[16/7] bg-neutral-950 flex items-center justify-center">
+            <img id="thought-image" src="" alt="Cristiano Ronaldo Flowery Football Visual" class="w-full h-full object-cover grayscale contrast-125 opacity-85 transition-opacity duration-500" />
+            <!-- Botanical Floral & Football SVG Overlay Frame on Image -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex items-end justify-between p-4 sm:p-6 text-white">
+              <div>
+                <span id="thought-visual-caption" class="text-[11px] uppercase tracking-[0.25em] text-neutral-300 block">Visual Plate I • Botanical Sanctuary</span>
+                <span id="thought-visual-sub" class="font-serif italic text-base sm:text-lg text-white">“Where discipline blooms into eternal glory.”</span>
+              </div>
+              <svg class="w-10 h-10 text-white/80 shrink-0" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="20" cy="20" r="17"/>
+                <polygon points="20,10 28,16 25,26 15,26 12,16"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Slider Navigation Controls -->
+        <div class="px-6 py-4 border-t theme-border flex items-center justify-between gap-4">
+          <button onclick="prevThought()" class="px-5 py-2.5 rounded-full border theme-border-strong text-xs font-bold uppercase tracking-widest hover:opacity-80 cursor-pointer">
+            ← Previous Thought
+          </button>
+          <div class="hidden sm:flex items-center gap-1.5 text-xs theme-text-muted">
+            <span id="thought-progress-text">1 of 120</span>
+          </div>
+          <button onclick="nextThought()" class="px-5 py-2.5 rounded-full theme-invert text-xs font-bold uppercase tracking-widest hover:opacity-90 cursor-pointer">
+            Next Thought →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION IX: HIS FAMILY TREE — INTERACTIVE GENEALOGY
+       ======================================================================== -->
+  <section id="family" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b theme-border">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">Chapter IX • Bloodline & Heart</span>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">His Family Tree</h2>
+      <div class="floral-divider"><span>❀ ♥ ❀</span></div>
+      <p class="theme-text-secondary text-sm sm:text-base">
+        The roots in Madeira that anchored his rise and the dynasty he built with love, devotion, and fatherhood.
+      </p>
+    </div>
+
+    <!-- Visual Genealogical Tree -->
+    <div class="mt-12 space-y-8">
+      <!-- Tier 1: Parents -->
+      <div>
+        <div class="text-center text-xs uppercase tracking-[0.25em] theme-text-muted mb-4">Generation I • The Roots (Madeira)</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+          <div class="p-5 rounded-2xl border theme-border-strong theme-bg-card text-center">
+            <div class="font-display font-bold text-lg">José Dinis Aveiro</div>
+            <div class="text-xs uppercase tracking-widest theme-text-muted mt-1">Father (1953 – 2005)</div>
+            <p class="text-xs theme-text-secondary mt-2">Municipal gardener and Andorinha kit man who gifted Cristiano his first football and sparked his obsession.</p>
+          </div>
+          <div class="p-5 rounded-2xl border theme-border-strong theme-bg-card text-center">
+            <div class="font-display font-bold text-lg">Maria Dolores dos Santos Aveiro</div>
+            <div class="text-xs uppercase tracking-widest theme-text-muted mt-1">Mother (Born 1954)</div>
+            <p class="text-xs theme-text-secondary mt-2">The unbreakable matriarch who worked tirelessly as a cook and cleaner to fund his dreams and remains his closest confidante.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connecting Stem -->
+      <div class="flex justify-center">
+        <div class="h-8 w-[1px] theme-invert opacity-40"></div>
+      </div>
+
+      <!-- Tier 2: Siblings & Partner -->
+      <div>
+        <div class="text-center text-xs uppercase tracking-[0.25em] theme-text-muted mb-4">Generation II • Siblings & Life Partner</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="p-4 rounded-2xl border theme-border theme-bg-card text-center">
+            <div class="font-display font-bold text-base">Hugo Aveiro</div>
+            <div class="text-[11px] uppercase tracking-wider theme-text-muted">Older Brother</div>
+            <p class="text-xs theme-text-secondary mt-2">Director of the Museu CR7 in Funchal and lifelong guardian of his brother's legacy.</p>
+          </div>
+          <div class="p-4 rounded-2xl border theme-border theme-bg-card text-center">
+            <div class="font-display font-bold text-base">Elma Aveiro</div>
+            <div class="text-[11px] uppercase tracking-wider theme-text-muted">Oldest Sister</div>
+            <p class="text-xs theme-text-secondary mt-2">Fashion entrepreneur who managed the first CR7 boutique in Madeira.</p>
+          </div>
+          <div class="p-4 rounded-2xl border-2 theme-border-strong theme-bg-card text-center shadow-lg">
+            <div class="font-display font-bold text-base">Cristiano Ronaldo</div>
+            <div class="text-[11px] uppercase tracking-wider font-bold">The Sovereign (1985)</div>
+            <p class="text-xs theme-text-secondary mt-2">Youngest of four children; pillar and protector of the entire Aveiro dynasty.</p>
+          </div>
+          <div class="p-4 rounded-2xl border theme-border theme-bg-card text-center">
+            <div class="font-display font-bold text-base">Katia Aveiro</div>
+            <div class="text-[11px] uppercase tracking-wider theme-text-muted">Older Sister</div>
+            <p class="text-xs theme-text-secondary mt-2">Singer, businesswoman, and fierce public defender of Cristiano's honor.</p>
+          </div>
+          <div class="p-4 rounded-2xl border-2 theme-border-strong theme-bg-card text-center">
+            <div class="font-display font-bold text-base">Georgina Rodríguez</div>
+            <div class="text-[11px] uppercase tracking-wider theme-text-muted">Life Partner (1994)</div>
+            <p class="text-xs theme-text-secondary mt-2">Spanish-Argentine model, entrepreneur, and devoted mother raising their five children together since 2016.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connecting Stem -->
+      <div class="flex justify-center">
+        <div class="h-8 w-[1px] theme-invert opacity-40"></div>
+      </div>
+
+      <!-- Tier 3: The Five Children -->
+      <div>
+        <div class="text-center text-xs uppercase tracking-[0.25em] theme-text-muted mb-4">Generation III • The Heirs (5 Children)</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="p-4 rounded-2xl border theme-border theme-bg-card text-center">
+            <div class="font-display font-bold text-base">Cristiano Jr.</div>
+            <div class="text-[11px] uppercase tracking-wider theme-text-muted">Born June 17, 2010</div>
+            <p class="text-xs theme-text-secondary mt-2">Firstborn son and youth academy forward following directly in his father's footsteps.</p>
+          </div>
+          <div class="p-4 rounded-2xl border theme-border theme-bg-card text-center">
+            <div class="font-display font-bold text-base">Eva Maria</div>
+            <div class="text-[11px] uppercase tracking-wider theme-text-muted">Born June 8, 2017 (Twin)</div>
+            <p class="text-xs theme-text-secondary mt-2">Born during the 2017 Confederations Cup; radiant light of the Ronaldo household.</p>
+          </div>
+          <div class="p-4 rounded-2xl border theme-border theme-bg-card text-center">
+            <div class="font-display font-bold text-base">Mateo Ronaldo</div>
+            <div class="text-[11px] uppercase tracking-wider theme-text-muted">Born June 8, 2017 (Twin)</div>
+            <p class="text-xs theme-text-secondary mt-2">Twin brother to Eva; already passionate about football and training with his dad.</p>
+          </div>
+          <div class="p-4 rounded-2xl border theme-border theme-bg-card text-center">
+            <div class="font-display font-bold text-base">Alana Martina</div>
+            <div class="text-[11px] uppercase tracking-wider theme-text-muted">Born November 12, 2017</div>
+            <p class="text-xs theme-text-secondary mt-2">First child born together to Cristiano and Georgina Rodríguez in Madrid.</p>
+          </div>
+          <div class="p-4 rounded-2xl border theme-border theme-bg-card text-center">
+            <div class="font-display font-bold text-base">Bella Esmeralda</div>
+            <div class="text-[11px] uppercase tracking-wider theme-text-muted">Born April 18, 2022</div>
+            <p class="text-xs theme-text-secondary mt-2">Youngest daughter, treasured miracle alongside the eternal memory of her twin brother Ángel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION X: HIS KINGDOM — THE GLOBAL CR7 EMPIRE
+       ======================================================================== -->
+  <section id="kingdom" class="py-20 px-4 sm:px-6 lg:px-8 theme-bg-secondary border-b theme-border">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">Chapter X • Beyond The Touchline</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">His Kingdom (CR7 Empire)</h2>
+        <div class="floral-divider"><span>♜ ❀ ♜</span></div>
+        <p class="theme-text-secondary text-sm sm:text-base">
+          From a boy with two pairs of shoes to a billionaire global enterprise spanning hospitality, wellness, fashion, media, and luxury real estate.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+        <div class="p-6 rounded-2xl border theme-border-strong theme-bg-card">
+          <div class="text-xs uppercase tracking-widest theme-text-muted">Hospitality</div>
+          <h3 class="font-display font-bold text-xl mt-1 mb-2">Pestana CR7 Lifestyle Hotels</h3>
+          <p class="text-sm theme-text-secondary leading-relaxed">
+            Flagship luxury hotels across Funchal, Lisbon, Madrid (Gran Vía), New York (Times Square), and Marrakech—blending athletic elegance with architectural sophistication.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl border theme-border-strong theme-bg-card">
+          <div class="text-xs uppercase tracking-widest theme-text-muted">Health & Aesthetics</div>
+          <h3 class="font-display font-bold text-xl mt-1 mb-2">Insparya Medical Clinics</h3>
+          <p class="text-sm theme-text-secondary leading-relaxed">
+            Co-founded European leader in hair transplant research, robotics, and dermatological wellness with clinics across Portugal, Spain, and Italy.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl border theme-border-strong theme-bg-card">
+          <div class="text-xs uppercase tracking-widest theme-text-muted">Apparel & Fragrances</div>
+          <h3 class="font-display font-bold text-xl mt-1 mb-2">CR7 Brand & Nike Lifetime Deal</h3>
+          <p class="text-sm theme-text-secondary leading-relaxed">
+            Global lines of CR7 Footwear, Underwear, Eyewear, and Fragrances (Legacy, Play It Cool, Fearless), anchored by a historic $1 Billion+ lifetime Nike partnership.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl border theme-border-strong theme-bg-card">
+          <div class="text-xs uppercase tracking-widest theme-text-muted">Digital Media</div>
+          <h3 class="font-display font-bold text-xl mt-1 mb-2">UR Cristiano & CR7 Studios</h3>
+          <p class="text-sm theme-text-secondary leading-relaxed">
+            Shattered YouTube history by reaching 1 million subscribers in 90 minutes and 50+ million in a week, giving fans direct access to his mind and family.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl border theme-border-strong theme-bg-card">
+          <div class="text-xs uppercase tracking-widest theme-text-muted">Sanctuary</div>
+          <h3 class="font-display font-bold text-xl mt-1 mb-2">Museu CR7 (Funchal)</h3>
+          <p class="text-sm theme-text-secondary leading-relaxed">
+            Located at Praça CR7 in Madeira alongside his iconic bronze statue, housing all 5 Ballon d'Ors, 4 Golden Shoes, and hundreds of match-worn relics.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl border theme-border-strong theme-bg-card">
+          <div class="text-xs uppercase tracking-widest theme-text-muted">Fitness & Longevity</div>
+          <h3 class="font-display font-bold text-xl mt-1 mb-2">CR7 Crunch Fitness & Avaxx</h3>
+          <p class="text-sm theme-text-secondary leading-relaxed">
+            Expansive network of high-performance fitness clubs across Iberia, recovery technology, porcelain, and landmark residential estates in Cascais, Lisbon, and Madrid.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION XI: CRISTIANO RECORDS — FEATURED 100 RECORDS (SLIDER + MODAL + PHOTOS)
+       ======================================================================== -->
+  <section id="records" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b theme-border">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">Chapter XI • The Guinness & Statistical Pantheon</span>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">Cristiano Records — Featured 100</h2>
+      <div class="floral-divider"><span>📜 ⚽ 📜</span></div>
+      <p class="theme-text-secondary text-sm sm:text-base">
+        Browse, slide, or search through 100 historic world records. Click any record card to launch the full verification modal with photography and historical context.
+      </p>
+    </div>
+
+    <!-- Search & Category Filter Bar -->
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap justify-center gap-2">
+        <button onclick="filterRecords('ALL')" data-rcat="ALL" class="rec-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider theme-invert cursor-pointer">All (100)</button>
+        <button onclick="filterRecords('International')" data-rcat="International" class="rec-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border theme-border theme-bg-card cursor-pointer">International</button>
+        <button onclick="filterRecords('UEFA & Europe')" data-rcat="UEFA & Europe" class="rec-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border theme-border theme-bg-card cursor-pointer">UEFA & Europe</button>
+        <button onclick="filterRecords('Club & Leagues')" data-rcat="Club & Leagues" class="rec-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border theme-border theme-bg-card cursor-pointer">Club & Leagues</button>
+        <button onclick="filterRecords('Guinness & Global')" data-rcat="Guinness & Global" class="rec-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border theme-border theme-bg-card cursor-pointer">Guinness & Global</button>
+      </div>
+
+      <input type="text" id="record-search" oninput="searchRecords(this.value)" placeholder="Search 100 records (e.g., Hat-trick, UCL, World Cup)..." class="w-full sm:w-72 px-4 py-2 rounded-full border theme-border theme-bg-card text-xs focus:outline-none" />
+    </div>
+
+    <!-- Slider / Paginated Grid for 100 Records (10 per slide = 10 pages) -->
+    <div id="records-grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Records Slider Controls -->
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl border theme-border theme-bg-card">
+      <button onclick="prevRecordPage()" class="px-5 py-2 rounded-full border theme-border-strong text-xs font-bold uppercase tracking-widest hover:opacity-80 cursor-pointer">
+        ← Previous Slide
+      </button>
+      <div id="records-pagination-info" class="text-xs font-semibold uppercase tracking-widest theme-text-secondary">
+        Slide 1 of 10 • Showing Records 1–10 of 100
+      </div>
+      <button onclick="nextRecordPage()" class="px-5 py-2 rounded-full theme-invert text-xs font-bold uppercase tracking-widest hover:opacity-90 cursor-pointer">
+        Next Slide →
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION XII: LESSONS FOR YOUNG AGED & WORLD NO. 1 FAMOUS PERSON
+       ======================================================================== -->
+  <section id="youth" class="py-20 px-4 sm:px-6 lg:px-8 theme-bg-secondary">
+    <div class="max-w-7xl mx-auto space-y-20">
+      <!-- Part A: His Lessons for the Young Aged -->
+      <div>
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">Chapter XII • Torch Passed to Youth</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">His Lessons for the Young Aged</h2>
+          <div class="floral-divider"><span>🌱 ⚽ 🌱</span></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+          <div class="p-6 rounded-2xl border theme-border theme-bg-card">
+            <span class="font-display font-bold text-2xl theme-text-muted">01</span>
+            <h3 class="font-display font-bold text-lg mt-1">Fall in Love With Repetition</h3>
+            <p class="text-sm theme-text-secondary mt-2">Do not chase viral highlights. Practice your weakest foot 500 times after everyone else goes home.</p>
+          </div>
+          <div class="p-6 rounded-2xl border theme-border theme-bg-card">
+            <span class="font-display font-bold text-2xl theme-text-muted">02</span>
+            <h3 class="font-display font-bold text-lg mt-1">Protect Your Mind From Comfort</h3>
+            <p class="text-sm theme-text-secondary mt-2">Comfort is the silent killer of young potential. Choose cold water, early mornings, and hard books over easy distractions.</p>
+          </div>
+          <div class="p-6 rounded-2xl border theme-border theme-bg-card">
+            <span class="font-display font-bold text-2xl theme-text-muted">03</span>
+            <h3 class="font-display font-bold text-lg mt-1">Honor Your Family & Roots</h3>
+            <p class="text-sm theme-text-secondary mt-2">Remember who sacrificed when you had nothing. Success tastes hollow if you forget where you came from.</p>
+          </div>
+          <div class="p-6 rounded-2xl border theme-border theme-bg-card">
+            <span class="font-display font-bold text-2xl theme-text-muted">04</span>
+            <h3 class="font-display font-bold text-lg mt-1">Sleep & Water Are Superpowers</h3>
+            <p class="text-sm theme-text-secondary mt-2">Skip sodas and late-night screens. Your recovery today determines your speed and clarity tomorrow.</p>
+          </div>
+          <div class="p-6 rounded-2xl border theme-border theme-bg-card">
+            <span class="font-display font-bold text-2xl theme-text-muted">05</span>
+            <h3 class="font-display font-bold text-lg mt-1">Learn From Every Mentor</h3>
+            <p class="text-sm theme-text-secondary mt-2">Absorb wisdom like a sponge—just as young Cristiano studied Sir Alex Ferguson, Roy Keane, and Carlo Ancelotti.</p>
+          </div>
+          <div class="p-6 rounded-2xl border theme-border theme-bg-card">
+            <span class="font-display font-bold text-2xl theme-text-muted">06</span>
+            <h3 class="font-display font-bold text-lg mt-1">Dare to Say “I Want to Be #1”</h3>
+            <p class="text-sm theme-text-secondary mt-2">Never shrink your ambition to make insecure people comfortable. Declare your goal and back it with ferocious work.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: His Popularity & World No. 1 Famous Person Who Never Plays With You -->
+      <div class="p-8 sm:p-12 rounded-3xl border-2 theme-border-strong theme-bg-card">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="text-xs uppercase tracking-[0.3em] theme-text-muted">Chapter XIII • Universal Resonance</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">
+            His Popularity & The World No. 1 Famous Person Who Never Plays With You
+          </h2>
+          <div class="floral-divider"><span>🌍 ♛ 🌍</span></div>
+        </div>
+
+        <p class="max-w-3xl mx-auto text-center font-serif italic text-xl sm:text-2xl theme-text-secondary leading-relaxed mt-4">
+          “He has never stepped onto your dusty neighborhood pitch, never passed you the ball in person, and never sat at your dinner table—yet when he leaps into the air and roars ‘SIUUU!’, five billion hearts beat in unison.”
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+          <div class="p-6 rounded-2xl border theme-border theme-bg-secondary text-center">
+            <div class="font-display font-black text-3xl sm:text-4xl">1,000,000,000+</div>
+            <div class="text-xs uppercase tracking-widest theme-text-muted mt-1">Combined Social Reach</div>
+            <p class="text-xs theme-text-secondary mt-3">
+              The first human in history to surpass 1 Billion followers across Instagram (640M+), Facebook, X, YouTube, and Weibo.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl border theme-border theme-bg-secondary text-center">
+            <div class="font-display font-black text-3xl sm:text-4xl">THE “SIUUU”</div>
+            <div class="text-xs uppercase tracking-widest theme-text-muted mt-1">Universal Language</div>
+            <p class="text-xs theme-text-secondary mt-3">
+              From schoolyards in Bangladesh and Brazil to Olympic podiums and NBA arenas—his celebration is humanity's shared gesture of triumph.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl border theme-border theme-bg-secondary text-center">
+            <div class="font-display font-black text-3xl sm:text-4xl">INVISIBLE TEAMMATE</div>
+            <div class="text-xs uppercase tracking-widest theme-text-muted mt-1">Always In Your Corner</div>
+            <p class="text-xs theme-text-secondary mt-3">
+              Though he never plays alongside you physically, his discipline plays inside your mindset every time you refuse to give up.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t theme-border text-center">
+    <div class="max-w-4xl mx-auto">
+      <div class="font-display font-bold text-xl tracking-widest">CRISTIANO RONALDO — THE FLOWERY FOOTBALL UNIVERSE</div>
+      <p class="font-serif italic text-lg theme-text-secondary mt-2">
+        “If you love me, then you love yourself — make heaven.”
+      </p>
+      <p class="text-xs uppercase tracking-[0.2em] theme-text-muted mt-6">
+        Obsidian & Alabaster Interactive Archive • 120 Thoughts • 12 Iconic Matches • 100 World Records
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       UNIVERSAL INTERACTIVE MODAL (FOR 12 MATCHES & 100 RECORDS)
+       ======================================================================== -->
+  <div id="archive-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="relative w-full max-w-2xl rounded-3xl border-2 theme-border-strong theme-bg-card overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b theme-border flex items-center justify-between gap-4">
+        <span id="modal-badge" class="px-3 py-1 rounded-full theme-invert text-xs font-bold uppercase tracking-widest">RECORD #001</span>
+        <button onclick="closeArchiveModal()" aria-label="Close modal" class="w-8 h-8 rounded-full border theme-border flex items-center justify-center text-sm font-bold hover:opacity-75 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <div class="relative rounded-2xl overflow-hidden border theme-border aspect-[16/8] bg-neutral-900">
+          <img id="modal-image" src="" alt="Cristiano Ronaldo Archive Plate" class="w-full h-full object-cover grayscale contrast-125" />
+          <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/75 text-white text-[11px] uppercase tracking-widest">
+            <span id="modal-year">2003 – 2026</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl leading-tight">Record Title</h3>
+          <p id="modal-subtitle" class="font-serif italic text-lg theme-text-muted mt-1">Category & Verification</p>
+        </div>
+
+        <p id="modal-description" class="text-sm sm:text-base theme-text-secondary leading-relaxed">
+          Detailed historical verification and context.
+        </p>
+
+        <div id="modal-stats-box" class="p-4 rounded-2xl border theme-border theme-bg-secondary text-xs sm:text-sm font-medium">
+          Key Milestone Details
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 border-t theme-border flex justify-between items-center">
+        <button id="modal-prev-btn" class="px-4 py-2 rounded-full border theme-border text-xs font-bold uppercase tracking-wider cursor-pointer">← Prev</button>
+        <button onclick="closeArchiveModal()" class="px-5 py-2 rounded-full theme-invert text-xs font-bold uppercase tracking-wider cursor-pointer">Close Archive</button>
+        <button id="modal-next-btn" class="px-4 py-2 rounded-full border theme-border text-xs font-bold uppercase tracking-wider cursor-pointer">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT APPLICATION ENGINE
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. THEME TOGGLE (OBSIDIAN BLACK <-> ALABASTER WHITE)
+       ======================================================================== */
+    function toggleTheme() {
+      const root = document.documentElement;
+      const current = root.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+
+      const icon = document.getElementById("theme-icon");
+      const label = document.getElementById("theme-label");
+      if (next === "light") {
+        icon.textContent = "☾";
+        label.textContent = "Black Mode";
+      } else {
+        icon.textContent = "☀";
+        label.textContent = "White Mode";
+      }
+    }
+
+    function toggleMobileMenu() {
+      const nav = document.getElementById("mobile-nav");
+      nav.classList.toggle("hidden");
+    }
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("scroll-progress").style.width = pct + "%";
+    });
+
+    /* ========================================================================
+       2. AMBIENT PEXELS-INSPIRED SOUNDTRACK ENGINE (WEB AUDIO SYNTH + FALLBACK)
+       ======================================================================== */
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicInterval = null;
+    let currentTrackIdx = 0;
+
+    const tracks = [
+      { name: "Madeira Dawn", notes: [220.0, 261.63, 329.63, 392.0, 440.0], tempo: 2400 },
+      { name: "Bernabéu Nocturne", notes: [196.0, 246.94, 293.66, 369.99, 440.0], tempo: 2000 },
+      { name: "Eternal Crown", notes: [174.61, 220.0, 261.63, 329.63, 392.0], tempo: 2800 },
+    ];
+
+    function playAmbientChord() {
+      if (!audioCtx || !isMusicPlaying) return;
+      const track = tracks[currentTrackIdx];
+      const now = audioCtx.currentTime;
+      const rootFreq = track.notes[Math.floor(Math.random() * track.notes.length)];
+
+      [rootFreq, rootFreq * 1.5].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = i === 0 ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.9);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 3.3);
+      });
+    }
+
+    function toggleMusic() {
+      const icon = document.getElementById("music-icon");
+      const eq = document.getElementById("eq-bars");
+
+      if (!isMusicPlaying) {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        isMusicPlaying = true;
+        playAmbientChord();
+        musicInterval = setInterval(playAmbientChord, tracks[currentTrackIdx].tempo);
+        icon.innerHTML = `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>`;
+        eq.classList.add("eq-playing");
+      } else {
+        isMusicPlaying = false;
+        clearInterval(musicInterval);
+        icon.innerHTML = `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+        eq.classList.remove("eq-playing");
+      }
+    }
+
+    function changeTrack(idx) {
+      currentTrackIdx = parseInt(idx, 10);
+      if (isMusicPlaying) {
+        clearInterval(musicInterval);
+        playAmbientChord();
+        musicInterval = setInterval(playAmbientChord, tracks[currentTrackIdx].tempo);
+      }
+    }
+
+    /* ========================================================================
+       3. CURATED HIGH-CONTRAST PHOTOGRAPHY POOL (PEXELS / UNSPLASH / SVG FALLBACK)
+       ======================================================================== */
+    const visualGallery = [
+      "https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/274506/pexels-photo-274506.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/114296/pexels-photo-114296.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/399187/pexels-photo-399187.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/1884574/pexels-photo-1884574.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/3621104/pexels-photo-3621104.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/47730/the-ball-stadion-football-the-pitch-47730.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/1405355/pexels-photo-1405355.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    ];
+
+    function getVisualUrl(index) {
+      return visualGallery[index % visualGallery.length];
+    }
+
+    /* ========================================================================
+       4. BIOGRAPHY TIMELINE DATA
+       ======================================================================== */
+    const bioEras = [
+      {
+        years: "1985 – 1997",
+        club: "Madeira Roots (Andorinha & Nacional)",
+        desc: "Born Feb 5, 1985 in Funchal. Earned the nickname 'Abelhinha' (Little Bee) for his relentless speed and dribbling across steep island pitches."
+      },
+      {
+        years: "1997 – 2003",
+        club: "Sporting CP (Lisbon)",
+        desc: "Moved alone to Lisbon at 12. Overcame heart surgery at 15 and debuted for the first team at 17, dazzling Europe in August 2003."
+      },
+      {
+        years: "2003 – 2009",
+        club: "Manchester United (First Spell)",
+        desc: "Inherited the sacred No. 7 shirt under Sir Alex Ferguson. Won 3 Premier Leagues, 2008 UCL, and his first Ballon d'Or & Golden Shoe."
+      },
+      {
+        years: "2009 – 2018",
+        club: "Real Madrid (The Imperial Reign)",
+        desc: "450 goals in 438 matches (1.03 goals/game). Won 4 Champions Leagues (including the historic three-peat) and 4 more Ballon d'Ors."
+      },
+      {
+        years: "2018 – 2021",
+        club: "Juventus (Serie A Conqueror)",
+        desc: "Fastest player in Juventus history to reach 100 official goals (3 seasons), winning 2 Serie A titles and the Capocannoniere."
+      },
+      {
+        years: "2021 – 2022",
+        club: "Manchester United (Return)",
+        desc: "Returned to Old Trafford and scored 24 goals across all competitions, including pivotal late UCL group-stage winners."
+      },
+      {
+        years: "2023 – Present",
+        club: "Al-Nassr FC (Global Pioneer)",
+        desc: "Sparked a global football revolution in Saudi Arabia, breaking the all-time single-season Saudi Pro League scoring record (35 goals)."
+      },
+      {
+        years: "2003 – Present",
+        club: "Portugal National Team",
+        desc: "215+ caps, 135+ international goals, Euro 2016 Champion, and 2019 UEFA Nations League Champion—Portugal's greatest icon."
+      }
+    ];
+
+    function renderBio() {
+      const container = document.getElementById("bio-timeline");
+      container.innerHTML = bioEras.map((era, idx) => `
+        <div class="p-6 rounded-2xl border theme-border theme-bg-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs uppercase tracking-widest theme-text-muted mb-2">
+              <span>Era 0${idx + 1}</span>
+              <span class="font-bold">${era.years}</span>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2">${era.club}</h3>
+            <p class="text-xs sm:text-sm theme-text-secondary leading-relaxed">${era.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t theme-border text-[11px] uppercase tracking-widest theme-text-muted">
+            ❀ Flowery Chronicle
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ========================================================================
+       5. GOALS DATA & INTERACTIVE VISUALIZER
+       ======================================================================== */
+    const goalsData = {
+      clubs: [
+        { label: "Real Madrid", count: 450, apps: 438, ratio: "1.03 / game", pct: 100 },
+        { label: "Manchester United", count: 145, apps: 346, ratio: "0.42 / game", pct: 32 },
+        { label: "Portugal National Team", count: 135, apps: 217, ratio: "0.62 / game", pct: 30 },
+        { label: "Juventus", count: 101, apps: 134, ratio: "0.75 / game", pct: 23 },
+        { label: "Al-Nassr", count: 88, apps: 98, ratio: "0.90 / game", pct: 20 },
+        { label: "Sporting CP", count: 5, apps: 31, ratio: "0.16 / game", pct: 4 }
+      ],
+      anatomy: [
+        { label: "Right Foot Precision & Power", count: 592, apps: "64%", ratio: "Primary Weapon", pct: 100 },
+        { label: "Left Foot Strikes", count: 175, apps: "19%", ratio: "Ambidextrous", pct: 30 },
+        { label: "Aerial Headers (2.93m Leap)", count: 155, apps: "17%", ratio: "Air Supremacy", pct: 26 },
+        { label: "Direct Free-Kicks", count: 64, apps: "Knuckleball", ratio: "Set-Piece Icon", pct: 15 },
+        { label: "Penalty Kicks", count: 171, apps: "84% Conv.", ratio: "Ice Veins", pct: 29 },
+        { label: "Outside-the-Box Rockets", count: 132, apps: "Long Range", ratio: "Artillery", pct: 22 }
+      ],
+      competitions: [
+        { label: "Domestic Leagues (PL, LaLiga, Serie A, SPL)", count: 560, apps: "All-Time #1", ratio: "Consistency", pct: 100 },
+        { label: "UEFA Champions League", count: 140, apps: "183 Apps", ratio: "0.77 / game", pct: 25 },
+        { label: "International Friendlies & Qualifiers", count: 113, apps: "Portugal", ratio: "World Record", pct: 20 },
+        { label: "Domestic Cups & Super Cups", count: 57, apps: "Finals Icon", ratio: "Silverware", pct: 12 },
+        { label: "UEFA European Championship", count: 14, apps: "All-Time #1", ratio: "Euro Record", pct: 8 },
+        { label: "FIFA World Cup & Club World Cup", count: 15, apps: "5 World Cups", ratio: "Global Stage", pct: 9 }
+      ]
+    };
+
+    function renderGoalsView(mode) {
+      ["clubs", "anatomy", "competitions"].forEach(tab => {
+        const btn = document.getElementById(`goal-tab-${tab}`);
+        if (tab === mode) {
+          btn.className = "px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold theme-invert cursor-pointer";
+        } else {
+          btn.className = "px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold border theme-border theme-bg-card cursor-pointer";
+        }
+      });
+
+      const items = goalsData[mode];
+      document.getElementById("goals-container").innerHTML = items.map(item => `
+        <div class="p-6 rounded-2xl border theme-border-strong theme-bg-card">
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-display font-bold text-lg">${item.label}</h3>
+            <span class="font-display font-black text-3xl">${item.count}</span>
+          </div>
+          <div class="flex justify-between text-xs theme-text-muted mt-1 mb-4">
+            <span>${item.apps}</span>
+            <span>${item.ratio}</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full border theme-border overflow-hidden p-[1px]">
+            <div class="h-full theme-invert rounded-full" style="width: ${item.pct}%"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ========================================================================
+       6. AWARDS CABINET DATA
+       ======================================================================== */
+    const awardsList = [
+      { count: "5×", title: "Ballon d'Or", years: "2008, 2013, 2014, 2016, 2017" },
+      { count: "5×", title: "UEFA Champions League", years: "2008, 2014, 2016, 2017, 2018" },
+      { count: "4×", title: "European Golden Shoe", years: "2008, 2011, 2014, 2015" },
+      { count: "3×", title: "UEFA Men's Player of Year", years: "2014, 2016, 2017" },
+      { count: "2×", title: "FIFA The Best Men's Player", years: "2016, 2017" },
+      { count: "1×", title: "UEFA Euro Champion", years: "Portugal 2016" },
+      { count: "1×", title: "UEFA Nations League", years: "Portugal 2019" },
+      { count: "1×", title: "FIFA Puskás Award", years: "2009 (40-yard Porto rocket)" },
+      { count: "7×", title: "Domestic League Titles", years: "3× PL, 2× La Liga, 2× Serie A" },
+      { count: "4×", title: "FIFA Club World Cup", years: "2008, 2014, 2016, 2017" },
+      { count: "7×", title: "UCL Top Goalscorer", years: "All-Time Competition Record" },
+      { count: "1×", title: "FIFA Special Best Award", years: "All-Time International Scorer" }
+    ];
+
+    function renderAwards() {
+      document.getElementById("awards-grid").innerHTML = awardsList.map(a => `
+        <div class="p-5 rounded-2xl border theme-border theme-bg-card text-center">
+          <div class="font-display font-black text-3xl sm:text-4xl">${a.count}</div>
+          <div class="font-display font-bold text-sm sm:text-base mt-2">${a.title}</div>
+          <div class="text-[11px] theme-text-muted mt-1">${a.years}</div>
+        </div>
+      `).join("");
+    }
+
+    /* ========================================================================
+       7. FEATURED BEST 12 MATCHES (COMPLETE WITH MODAL)
+       ======================================================================== */
+    const best12Matches = [
+      {
+        id: 1,
+        title: "Portugal 3–3 Spain",
+        date: "June 15, 2018",
+        comp: "FIFA World Cup Group Stage (Sochi)",
+        score: "3 – 3 (Hat-Trick)",
+        summary: "Single-handedly dismantled Spain's golden generation with a penalty, a low left-footed drive, and an iconic 88th-minute curling free-kick equalizer.",
+        stats: "3 Goals • 100% Shot Accuracy • Oldest World Cup Hat-Trick Scorer (33y 130d)"
+      },
+      {
+        id: 2,
+        title: "Juventus 3–0 Atlético Madrid",
+        date: "March 12, 2019",
+        comp: "UEFA Champions League Round of 16",
+        score: "3 – 0 (3–2 Agg.)",
+        summary: "Trailing 2–0 from the first leg against Diego Simeone's impenetrable defense, Ronaldo promised a magical night and delivered two towering headers plus a nerve-shredding 86th-minute penalty.",
+        stats: "3 Goals • Complete Tie Turnaround • 124th Career UCL Goal"
+      },
+      {
+        id: 3,
+        title: "Real Madrid 3–0 Wolfsburg",
+        date: "April 12, 2016",
+        comp: "UEFA Champions League Quarter-Final",
+        score: "3 – 0 (3–2 Agg.)",
+        summary: "Facing a 2–0 first-leg deficit at the Bernabéu, CR7 scored twice in two minutes (15', 17') and threaded a 77th-minute free-kick through the wall to rescue Real Madrid's La Undécima run.",
+        stats: "3 Goals • 16th Goal of 2015/16 UCL Campaign"
+      },
+      {
+        id: 4,
+        title: "Sweden 2–3 Portugal",
+        date: "November 19, 2013",
+        comp: "FIFA World Cup Play-Off Second Leg",
+        score: "3 – 2 (4–2 Agg.)",
+        summary: "In Stockholm against Zlatan Ibrahimović, Ronaldo scored all three Portuguese goals on blistering counter-attacks to book Portugal's ticket to Brazil 2014.",
+        stats: "3 Goals • Scored All 4 Portugal Play-Off Goals"
+      },
+      {
+        id: 5,
+        title: "Juventus 0–3 Real Madrid",
+        date: "April 3, 2018",
+        comp: "UEFA Champions League Quarter-Final",
+        score: "3 – 0 (2 Goals, 1 Assist)",
+        summary: "Produced the greatest bicycle kick in Champions League history at 2.38 meters off the turf, earning a standing ovation from the entire Juventus stadium.",
+        stats: "2 Goals, 1 Assist • 2.38m Overhead Strike • Standing Ovation"
+      },
+      {
+        id: 6,
+        title: "Real Madrid 4–2 Bayern Munich",
+        date: "April 18, 2017",
+        comp: "UEFA Champions League Quarter-Final",
+        score: "4 – 2 AET (Hat-Trick)",
+        summary: "Scored a right-footed volley, a left-footed strike, and a composed finish in extra time against Manuel Neuer to become the first player to reach 100 UCL goals.",
+        stats: "3 Goals (Perfect Hat-Trick) • First to 100 UCL Goals"
+      },
+      {
+        id: 7,
+        title: "Real Madrid 3–0 Atlético Madrid",
+        date: "May 2, 2017",
+        comp: "UEFA Champions League Semi-Final",
+        score: "3 – 0 (Hat-Trick)",
+        summary: "Back-to-back Champions League knockout hat-tricks—demolishing city rivals Atlético in the first leg with ruthless box movement.",
+        stats: "3 Goals • 8th Career UCL Hat-Trick"
+      },
+      {
+        id: 8,
+        title: "Juventus 1–4 Real Madrid",
+        date: "June 3, 2017",
+        comp: "UEFA Champions League Final (Cardiff)",
+        score: "4 – 1 (2 Goals)",
+        summary: "Scored the opening curler and a clinical near-post finish against Gianluigi Buffon to secure Real Madrid's historic back-to-back Champions League crown.",
+        stats: "2 Goals • Man of the Match • 600th Career Senior Goal"
+      },
+      {
+        id: 9,
+        title: "Manchester United 2–0 Portsmouth",
+        date: "January 30, 2008",
+        comp: "Premier League (Old Trafford)",
+        score: "2 – 0 (2 Goals)",
+        summary: "Unleashed arguably the greatest knuckleball free-kick ever witnessed in football—rising and dipping violently into the top corner past a frozen David James.",
+        stats: "2 Goals • Iconic Knuckleball Free-Kick Masterpiece"
+      },
+      {
+        id: 10,
+        title: "FC Porto 0–1 Manchester United",
+        date: "April 15, 2009",
+        comp: "UEFA Champions League Quarter-Final",
+        score: "1 – 0 (3–2 Agg.)",
+        summary: "At Estádio do Dragão—where no English club had ever won—Ronaldo unleashed a 40-yard thunderbolt in the 6th minute that won the inaugural FIFA Puskás Award.",
+        stats: "1 Goal (40 Yards / 103 km/h) • FIFA Puskás Winner"
+      },
+      {
+        id: 11,
+        title: "Manchester United 3–2 Tottenham",
+        date: "March 12, 2022",
+        comp: "Premier League (Old Trafford)",
+        score: "3 – 2 (Hat-Trick)",
+        summary: "At age 37, scored a 25-yard rocket, a tap-in, and an 81st-minute towering header to overtake Josef Bican as FIFA's all-time top scorer.",
+        stats: "3 Goals • All-Time World Football Goal Record Broken"
+      },
+      {
+        id: 12,
+        title: "Sporting CP 3–1 Manchester United",
+        date: "August 6, 2003",
+        comp: "Estádio José Alvalade Inauguration",
+        score: "3 – 1 (The Birth of CR7)",
+        summary: "An 18-year-old Cristiano tormented Manchester United's defenders so relentlessly that United players begged Sir Alex Ferguson on the flight home to sign him immediately.",
+        stats: "1 Assist & Electric Display • Signed by Man Utd 6 Days Later"
+      }
+    ];
+
+    function renderMatches() {
+      document.getElementById("matches-grid").innerHTML = best12Matches.map((m, idx) => `
+        <div onclick="openMatchModal(${idx})" class="p-6 rounded-2xl border theme-border theme-bg-card hover:border-current cursor-pointer flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between text-xs uppercase tracking-widest theme-text-muted mb-2">
+              <span>Match #${String(m.id).padStart(2, "0")}</span>
+              <span>${m.date}</span>
+            </div>
+            <h3 class="font-display font-bold text-xl group-hover:underline">${m.title}</h3>
+            <div class="text-xs font-semibold theme-text-secondary mt-1">${m.comp}</div>
+            <p class="text-xs sm:text-sm theme-text-secondary mt-3 line-clamp-3 leading-relaxed">${m.summary}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t theme-border flex items-center justify-between">
+            <span class="text-xs font-bold">${m.score}</span>
+            <span class="text-[11px] uppercase tracking-widest font-semibold">Inspect Dossier →</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ========================================================================
+       8. HIS THOUGHTS — COMPLETE 120 QUOTES + IMAGE UNDER THOUGHTS SLIDER
+       ======================================================================== */
+    const thoughts120 = [
+      { text: "If you love me, then you love yourself — make heaven.", cat: "Self-Love & Heaven", caption: "Plate 001 • The Supreme Axiom" },
+      { text: "Talent without working hard is nothing.", cat: "Hard Work", caption: "Plate 002 • Dawn Training Grounds" },
+      { text: "Your love makes me strong, your hate makes me unstoppable.", cat: "Adversity", caption: "Plate 003 • Colosseum Under Floodlights" },
+      { text: "I don't mind people hating me, because it pushes me.", cat: "Adversity", caption: "Plate 004 • Alchemy of Pressure" },
+      { text: "We don't want to tell our dreams. We want to show them.", cat: "Mindset", caption: "Plate 005 • Silent Execution" },
+      { text: "In my mind, I am always the best. I don't care what people think.", cat: "Mindset", caption: "Plate 006 • Crown of Conviction" },
+      { text: "I see football as an art and all players are artists.", cat: "Victory & Legacy", caption: "Plate 007 • Choreography on Grass" },
+      { text: "To be the best, you need the best.", cat: "Mindset", caption: "Plate 008 • Elite Standards" },
+      { text: "I am not a perfectionist, but I like to feel that things are done well.", cat: "Hard Work", caption: "Plate 009 • Precision Architecture" },
+      { text: "Dreams are not what you see in your sleep; dreams are things which do not let you sleep.", cat: "Mindset", caption: "Plate 010 • Midnight Obsession" },
+      { text: "If you don't believe you are the best, then you will never achieve all that you are capable of.", cat: "Self-Love & Heaven", caption: "Plate 011 • Mirror of Greatness" },
+      { text: "Without football, my life is worth nothing.", cat: "Victory & Legacy", caption: "Plate 012 • Sacred Sphere" },
+      { text: "I never tried to hide the fact that it is my intention to become the best.", cat: "Mindset", caption: "Plate 013 • Unapologetic Ambition" },
+      { text: "When you lose a person you love so much, surviving the loss is difficult, but you must keep moving.", cat: "Adversity", caption: "Plate 014 • Tribute to Fatherhood" },
+      { text: "Dedication, hard work all the time, and belief.", cat: "Hard Work", caption: "Plate 015 • The Trinity of Victory" },
+      { text: "Maybe they hate me because I'm too good.", cat: "Adversity", caption: "Plate 016 • The Price of Excellence" },
+      { text: "I have my flaws too, but I am a professional who doesn't like to miss or lose.", cat: "Mindset", caption: "Plate 017 • Relentless Refusal" },
+      { text: "Every season is a new challenge to me, and I always set out to improve in terms of games, goals, and assists.", cat: "Hard Work", caption: "Plate 018 • Perpetual Evolution" },
+      { text: "Age is just a number. What matters is your mind and how you take care of your body.", cat: "Self-Love & Heaven", caption: "Plate 019 • Timeless Vessel" },
+      { text: "I don't chase records; records chase me.", cat: "Victory & Legacy", caption: "Plate 020 • Inevitable History" },
+      { text: "Scoring goals is a great feeling, but the most important thing is that the team is successful.", cat: "Victory & Legacy", caption: "Plate 021 • Collective Triumph" },
+      { text: "When you win, you don't get carried away; when you lose, you don't let your head drop.", cat: "Mindset", caption: "Plate 022 • Stoic Equilibrium" },
+      { text: "Nothing comes easy in life; you have to fight for every millimeter.", cat: "Hard Work", caption: "Plate 023 • Battle for Inches" },
+      { text: "Love yourself enough to work harder than anyone in the room.", cat: "Self-Love & Heaven", caption: "Plate 024 • Sanctuary of Sweat" },
+      { text: "I left my family at twelve years old with tears in my eyes and fire in my chest.", cat: "Adversity", caption: "Plate 025 • The Lisbon Departure" },
+      { text: "Success is no accident. It is hard work, perseverance, learning, studying, and sacrifice.", cat: "Hard Work", caption: "Plate 026 • Anatomy of Triumph" },
+      { text: "The high point of my career was winning the European Championship with Portugal.", cat: "Victory & Legacy", caption: "Plate 027 • Paris 2016 Glory" },
+      { text: "If you think you're perfect already, you never will be.", cat: "Mindset", caption: "Plate 028 • Infinite Climb" },
+      { text: "My son motivates me every single day to keep breaking barriers.", cat: "Self-Love & Heaven", caption: "Plate 029 • Legacy of Bloodline" },
+      { text: "Pressure doesn't break me; pressure wakes me up.", cat: "Adversity", caption: "Plate 030 • Knockout Electricity" },
+      { text: "Respect everyone, fear no one.", cat: "Mindset", caption: "Plate 031 • Chivalry on the Pitch" },
+      { text: "Your body is your temple; treat it with discipline and it will carry you for decades.", cat: "Self-Love & Heaven", caption: "Plate 032 • Biological Mastery" },
+      { text: "I always want to make history, wherever I play.", cat: "Victory & Legacy", caption: "Plate 033 • Conquest Across Continents" },
+      { text: "Criticism is part of the job. I smile, train harder, and answer on the pitch.", cat: "Adversity", caption: "Plate 034 • The Final Answer" },
+      { text: "One day without training is two days lost.", cat: "Hard Work", caption: "Plate 035 • Unbroken Chain" },
+      { text: "Create your own heaven through your daily habits.", cat: "Self-Love & Heaven", caption: "Plate 036 • Architecture of Paradise" },
+      { text: "I never look back at what I won yesterday; I look at what I can conquer tomorrow.", cat: "Mindset", caption: "Plate 037 • Horizon Ahead" },
+      { text: "The harder the battle, the sweeter the victory.", cat: "Adversity", caption: "Plate 038 • Rose Amid Thorns" },
+      { text: "Discipline is doing what needs to be done even when nobody is watching.", cat: "Hard Work", caption: "Plate 039 • Solitary Gymnasium" },
+      { text: "Winning is the only medicine I know.", cat: "Victory & Legacy", caption: "Plate 040 • Elixir of Champions" },
+      { text: "Never let where you started decide where you finish.", cat: "Adversity", caption: "Plate 041 • From Funchal to the Stars" },
+      { text: "Self-belief is the seed from which every impossible goal blooms.", cat: "Self-Love & Heaven", caption: "Plate 042 • Botanical Ignition" },
+      { text: "I want to be remembered as a player who gave 100% every single second.", cat: "Victory & Legacy", caption: "Plate 043 • Total Commitment" },
+      { text: "Small details make the massive difference between good and legendary.", cat: "Hard Work", caption: "Plate 044 • Microscopic Edge" },
+      { text: "When people doubt me, I feel a strange calm—I know what is coming.", cat: "Mindset", caption: "Plate 045 • Calm Before the Storm" },
+      { text: "Family is the foundation of everything I have built.", cat: "Self-Love & Heaven", caption: "Plate 046 • Roots of Madeira" },
+      { text: "Comfort is the enemy of greatness.", cat: "Hard Work", caption: "Plate 047 • Cold Water & Iron" },
+      { text: "You don't need luck when you prepare for every scenario.", cat: "Mindset", caption: "Plate 048 • Calculated Destiny" },
+      { text: "Every scar from my struggle is a medal I wear with pride.", cat: "Adversity", caption: "Plate 049 • Armor of Endurance" },
+      { text: "Shine so brightly that your light inspires others to find their own.", cat: "Self-Love & Heaven", caption: "Plate 050 • Beacon of Billions" },
+      { text: "Five Ballon d'Ors are not luck; they are twenty years of waking up hungry.", cat: "Victory & Legacy", caption: "Plate 051 • Golden Harvest" },
+      { text: "Stay humble in victory and unbreakable in defeat.", cat: "Mindset", caption: "Plate 052 • Noble Bearing" },
+      { text: "Practice until your signature move becomes unstoppable.", cat: "Hard Work", caption: "Plate 053 • The Knuckleball Arc" },
+      { text: "When you love your craft, sacrifice feels like privilege.", cat: "Self-Love & Heaven", caption: "Plate 054 • Sacred Devotion" },
+      { text: "They laughed at my accent in Lisbon; years later the whole world chanted my name.", cat: "Adversity", caption: "Plate 055 • Vindication" },
+      { text: "Leadership is setting the highest standard in training every morning.", cat: "Hard Work", caption: "Plate 056 • Captain's Armband" },
+      { text: "There is no ceiling when your mind refuses to accept limits.", cat: "Mindset", caption: "Plate 057 • Limitless Sky" },
+      { text: "Every goal is a flower planted in the garden of history.", cat: "Victory & Legacy", caption: "Plate 058 • 900+ Blooms" },
+      { text: "Honor your parents; everything we are begins with their sacrifice.", cat: "Self-Love & Heaven", caption: "Plate 059 • Gratitude Eternal" },
+      { text: "If you fall seven times, rise eight times stronger.", cat: "Adversity", caption: "Plate 060 • Phoenix Rising" },
+      { text: "Focus on your own lane; comparison steals your energy.", cat: "Mindset", caption: "Plate 061 • Tunnel Vision" },
+      { text: "Nutrition, sleep, recovery—greatness is a 24-hour lifestyle.", cat: "Hard Work", caption: "Plate 062 • Full-Circle Discipline" },
+      { text: "I play to make people happy and to leave a mark that outlives time.", cat: "Victory & Legacy", caption: "Plate 063 • Timeless Echo" },
+      { text: "Be proud of your journey, even the chapters nobody saw.", cat: "Self-Love & Heaven", caption: "Plate 064 • Quiet Triumphs" },
+      { text: "Heart surgery at fifteen taught me that every heartbeat on the pitch is a gift.", cat: "Adversity", caption: "Plate 065 • Second Chance" },
+      { text: "Consistency over twenty years is the rarest trophy in sport.", cat: "Victory & Legacy", caption: "Plate 066 • Two Decades of Fire" },
+      { text: "Train your mind to stay ice-cold in the 90th minute.", cat: "Mindset", caption: "Plate 067 • Fergie Time & Beyond" },
+      { text: "Never settle for being one of the good ones when you can be unforgettable.", cat: "Self-Love & Heaven", caption: "Plate 068 • Sovereign Standard" },
+      { text: "Sweat more in training so you bleed less in finals.", cat: "Hard Work", caption: "Plate 069 • Preparation Ritual" },
+      { text: "Turn every boo from the stands into applause by the final whistle.", cat: "Adversity", caption: "Plate 070 • Silencing the Stadium" },
+      { text: "True confidence is quiet preparation meeting loud execution.", cat: "Mindset", caption: "Plate 071 • Calm Certainty" },
+      { text: "The ball doesn't care about your reputation; it only obeys your work.", cat: "Hard Work", caption: "Plate 072 • Honest Sphere" },
+      { text: "Make heaven in your home, your mind, and your craft.", cat: "Self-Love & Heaven", caption: "Plate 073 • Inner Paradise" },
+      { text: "Representing Portugal is the greatest honor of my life.", cat: "Victory & Legacy", caption: "Plate 074 • Red and Green Pride" },
+      { text: "When your legs are tired, play with your heart.", cat: "Adversity", caption: "Plate 075 • Extra-Time Heart" },
+      { text: "Set goals that scare small thinkers.", cat: "Mindset", caption: "Plate 076 • Audacious Vision" },
+      { text: "Respect the game, and the game will crown you.", cat: "Victory & Legacy", caption: "Plate 077 • Royal Coronation" },
+      { text: "Every morning is a new contract with excellence.", cat: "Hard Work", caption: "Plate 078 • First Light" },
+      { text: "Love yourself enough to walk away from anything that dims your fire.", cat: "Self-Love & Heaven", caption: "Plate 079 • Sacred Boundaries" },
+      { text: "Obstacles are merely stepping stones to a higher balcony.", cat: "Adversity", caption: "Plate 080 • Ascent" },
+      { text: "Visualizing the goal before the match makes scoring feel like memory.", cat: "Mindset", caption: "Plate 081 • Mental Cinema" },
+      { text: "You don't retire from greatness; you evolve into new realms.", cat: "Victory & Legacy", caption: "Plate 082 • Eternal Evolution" },
+      { text: "Five hundred extra touches a day builds magic that looks effortless.", cat: "Hard Work", caption: "Plate 083 • Hidden Hours" },
+      { text: "Your self-worth should never depend on applause or criticism.", cat: "Self-Love & Heaven", caption: "Plate 084 • Unshakable Core" },
+      { text: "Even when injured on the touchline, a true leader fights with his voice.", cat: "Adversity", caption: "Plate 085 • Euro 2016 Touchline" },
+      { text: "Be obsessed with improvement, not perfection.", cat: "Mindset", caption: "Plate 086 • Kaizen Spirit" },
+      { text: "Greatness speaks every language on earth.", cat: "Victory & Legacy", caption: "Plate 087 • Universal Tongue" },
+      { text: "Hydrate, rest, repeat—treat recovery as seriously as the match.", cat: "Hard Work", caption: "Plate 088 • The Invisible Game" },
+      { text: "When you uplift yourself, you give permission for millions to rise too.", cat: "Self-Love & Heaven", caption: "Plate 089 • Ripple Effect" },
+      { text: "Hard times reveal who truly belongs at the summit.", cat: "Adversity", caption: "Plate 090 • Summit Air" },
+      { text: "Control what you can control: your attitude, effort, and preparation.", cat: "Mindset", caption: "Plate 091 • Stoic Command" },
+      { text: "From sweeping streets in Lisbon to lifting Champions League trophies—anything is possible.", cat: "Victory & Legacy", caption: "Plate 092 • Full Circle" },
+      { text: "Never cheat the grind; the scoreboard always tells the truth.", cat: "Hard Work", caption: "Plate 093 • Truth in Numbers" },
+      { text: "Build a life so meaningful that your children are proud of your character.", cat: "Self-Love & Heaven", caption: "Plate 094 • Father's Promise" },
+      { text: "Dark nights produce the brightest stars.", cat: "Adversity", caption: "Plate 095 • Obsidian Sky" },
+      { text: "Keep your hunger fresh even when your trophy room is full.", cat: "Mindset", caption: "Plate 096 • Eternal Appetite" },
+      { text: "Football gave me everything, so I gave football my entire soul.", cat: "Victory & Legacy", caption: "Plate 097 • Mutual Devotion" },
+      { text: "Master the basics until they become art.", cat: "Hard Work", caption: "Plate 098 • Pure Fundamentals" },
+      { text: "Love yourself fiercely—because nobody else can walk your path for you.", cat: "Self-Love & Heaven", caption: "Plate 099 • Sovereign Walk" },
+      { text: "Every setback is just a setup for a historic comeback.", cat: "Adversity", caption: "Plate 100 • Turin & Madrid Nights" },
+      { text: "Think like a champion long before the world hands you the trophy.", cat: "Mindset", caption: "Plate 101 • Inner Crown" },
+      { text: "The Champions League anthem is my favorite music in the world.", cat: "Victory & Legacy", caption: "Plate 102 • European Symphony" },
+      { text: "Strong legs carry you; a strong mind makes you immortal.", cat: "Hard Work", caption: "Plate 103 • Iron Will" },
+      { text: "Choose peace, discipline, and purpose—that is how you make heaven.", cat: "Self-Love & Heaven", caption: "Plate 104 • Peaceful Strength" },
+      { text: "Never apologize for wanting to win every single duel.", cat: "Mindset", caption: "Plate 105 • Competitive Fire" },
+      { text: "When they say you are finished, score a hat-trick.", cat: "Adversity", caption: "Plate 106 • Timeless Reply" },
+      { text: "Greatness is built in silence and celebrated in stadiums.", cat: "Hard Work", caption: "Plate 107 • Roar of 80,000" },
+      { text: "My story belongs to every kid who was told they were too small or too poor.", cat: "Victory & Legacy", caption: "Plate 108 • Voice of the Underdog" },
+      { text: "Guard your energy like gold.", cat: "Self-Love & Heaven", caption: "Plate 109 • Sacred Focus" },
+      { text: "Fear is just a word for people who haven't prepared.", cat: "Mindset", caption: "Plate 110 • Fearless Leap" },
+      { text: "Leap higher than gravity expects.", cat: "Hard Work", caption: "Plate 111 • 2.93m Suspension" },
+      { text: "Every nation I played in taught me a new dimension of football.", cat: "Victory & Legacy", caption: "Plate 112 • Global Mastery" },
+      { text: "Be kind to the person in the mirror, and ruthless with your excuses.", cat: "Self-Love & Heaven", caption: "Plate 113 • Honest Reflection" },
+      { text: "Storms only test the depth of your roots.", cat: "Adversity", caption: "Plate 114 • Unmoved Oak" },
+      { text: "One moment of magic can live in human memory forever.", cat: "Victory & Legacy", caption: "Plate 115 • Overhead Eternity" },
+      { text: "Show up with the same fire on a rainy Tuesday as in a World Cup final.", cat: "Hard Work", caption: "Plate 116 • Daily Standard" },
+      { text: "Your mindset is the brush; your life is the canvas.", cat: "Mindset", caption: "Plate 117 • Masterpiece" },
+      { text: "Smile under pressure—it confuses your opponents.", cat: "Adversity", caption: "Plate 118 • Calm Smile" },
+      { text: "We are all capable of miracles when we refuse to quit.", cat: "Self-Love & Heaven", caption: "Plate 119 • Miracle of Persistence" },
+      { text: "If you love me, then you love yourself — make heaven. SIUUU!", cat: "Self-Love & Heaven", caption: "Plate 120 • The Eternal Roar" }
+    ];
+
+    let filteredThoughts = [...thoughts120];
+    let currentThoughtIdx = 0;
+    let thoughtAutoplayTimer = null;
+
+    function renderThoughtSlide() {
+      const item = filteredThoughts[currentThoughtIdx];
+      const originalNum = thoughts120.indexOf(item) + 1;
+
+      document.getElementById("thought-number").textContent = `THOUGHT #${String(originalNum).padStart(3, "0")} / 120`;
+      document.getElementById("thought-category-badge").textContent = item.cat;
+      document.getElementById("thought-text").textContent = `“${item.text}”`;
+      document.getElementById("thought-context").textContent = `— Cristiano Ronaldo • ${item.cat}`;
+      document.getElementById("thought-progress-text").textContent = `${currentThoughtIdx + 1} of ${filteredThoughts.length}`;
+
+      // Update Visual Frame Directly Under Thoughts
+      const imgEl = document.getElementById("thought-image");
+      imgEl.style.opacity = "0.25";
+      setTimeout(() => {
+        imgEl.src = getVisualUrl(originalNum);
+        imgEl.style.opacity = "0.88";
+      }, 140);
+
+      document.getElementById("thought-visual-caption").textContent = `${item.caption} • Botanical Football Edition`;
+      document.getElementById("thought-visual-sub").textContent = `“${item.text.slice(0, 68)}${item.text.length > 68 ? "..." : ""}”`;
+    }
+
+    function nextThought() {
+      currentThoughtIdx = (currentThoughtIdx + 1) % filteredThoughts.length;
+      renderThoughtSlide();
+    }
+
+    function prevThought() {
+      currentThoughtIdx = (currentThoughtIdx - 1 + filteredThoughts.length) % filteredThoughts.length;
+      renderThoughtSlide();
+    }
+
+    function filterThoughts(category) {
+      document.querySelectorAll(".thought-cat-btn").forEach(btn => {
+        if (btn.getAttribute("data-tcat") === category) {
+          btn.className = "thought-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider theme-invert cursor-pointer";
+        } else {
+          btn.className = "thought-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border theme-border theme-bg-card cursor-pointer";
+        }
+      });
+
+      filteredThoughts = category === "ALL"
+        ? [...thoughts120]
+        : thoughts120.filter(t => t.cat === category);
+
+      currentThoughtIdx = 0;
+      renderThoughtSlide();
+    }
+
+    function jumpToThought(val) {
+      const num = parseInt(val, 10);
+      if (isNaN(num) || num < 1 || num > 120) return;
+      filterThoughts("ALL");
+      currentThoughtIdx = num - 1;
+      renderThoughtSlide();
+    }
+
+    function toggleThoughtAutoplay() {
+      const btn = document.getElementById("thought-autoplay-btn");
+      if (thoughtAutoplayTimer) {
+        clearInterval(thoughtAutoplayTimer);
+        thoughtAutoplayTimer = null;
+        btn.textContent = "▶ Auto-Slide";
+      } else {
+        thoughtAutoplayTimer = setInterval(nextThought, 4500);
+        btn.textContent = "❚❚ Pause Slide";
+      }
+    }
+
+    /* ========================================================================
+       9. CRISTIANO RECORDS — COMPLETE 100 RECORDS + SLIDER + MODAL + PHOTOS
+       ======================================================================== */
+    const records100 = [
+      { id: 1, title: "Most Official Career Goals in Football History", cat: "Guinness & Global", year: "2022–2026", detail: "Surpassed Josef Bican and Pelé to become the all-time highest goalscorer in official senior men's football history (924+ goals)." },
+      { id: 2, title: "Most Men's International Goals (135+)", cat: "International", year: "2021–2026", detail: "Broke Ali Daei's long-standing record of 109 international goals to become the all-time top scorer in men's international football." },
+      { id: 3, title: "Most Men's International Appearances (217+)", cat: "International", year: "2023–2026", detail: "First male footballer in history to surpass 200 international caps, representing Portugal across 22+ years." },
+      { id: 4, title: "All-Time UEFA Champions League Top Scorer (140)", cat: "UEFA & Europe", year: "2007–2022", detail: "Scored 140 goals in 183 UEFA Champions League matches, standing alone at the summit of European club football." },
+      { id: 5, title: "Most Goals in a Single UCL Season (17)", cat: "UEFA & Europe", year: "2013–14", detail: "Scored an unprecedented 17 goals in 11 matches during Real Madrid's La Décima triumph." },
+      { id: 6, title: "First Player to Score in 5 FIFA World Cups", cat: "International", year: "2006–2022", detail: "Scored in Germany 2006, South Africa 2010, Brazil 2014, Russia 2018, and Qatar 2022." },
+      { id: 7, title: "Most UEFA European Championship Goals (14)", cat: "International", year: "2004–2021", detail: "All-time leading goalscorer in UEFA Euro tournament history." },
+      { id: 8, title: "Most UEFA Euro Tournament Appearances (6)", cat: "International", year: "2004–2024", detail: "First player in history to feature in six consecutive UEFA European Championship final tournaments." },
+      { id: 9, title: "Real Madrid All-Time Top Goalscorer (450)", cat: "Club & Leagues", year: "2009–2018", detail: "Scored 450 goals in just 438 official appearances for Real Madrid—averaging over a goal per game." },
+      { id: 10, title: "Most UEFA Champions League Knockout Goals (67)", cat: "UEFA & Europe", year: "2007–2022", detail: "Scored 67 goals in the Round of 16, Quarter-Finals, Semi-Finals, and Finals of the UCL." },
+      { id: 11, title: "First Person to Reach 1 Billion Social Followers", cat: "Guinness & Global", year: "2024", detail: "Guinness World Record for the first individual in human history to exceed 1,000,000,000 combined followers across social platforms." },
+      { id: 12, title: "Fastest YouTube Channel to 1 Million Subscribers", cat: "Guinness & Global", year: "2024", detail: "His channel 'UR Cristiano' hit 1 million subscribers in just 90 minutes, shattering all YouTube records." },
+      { id: 13, title: "Most UCL Titles in the Modern Era (5)", cat: "UEFA & Europe", year: "2008–2018", detail: "First player in the modern UEFA Champions League era to lift five European Cups." },
+      { id: 14, title: "Only Player to Score in 3 UCL Finals", cat: "UEFA & Europe", year: "2008, 2014, 2017", detail: "Found the net in the 2008 (Moscow), 2014 (Lisbon), and 2017 (Cardiff) Champions League Finals." },
+      { id: 15, title: "Most UEFA Champions League Assists (42)", cat: "UEFA & Europe", year: "2003–2022", detail: "All-time leader in assists in UEFA Champions League history alongside his 140 goals." },
+      { id: 16, title: "First Player to Score in Every UCL Group Match", cat: "UEFA & Europe", year: "2017–18", detail: "Scored in all 6 group stage games of the 2017–18 UEFA Champions League season." },
+      { id: 17, title: "Longest UCL Consecutive Scoring Streak (11 Games)", cat: "UEFA & Europe", year: "2017–2018", detail: "Scored in 11 consecutive UEFA Champions League matches, netting 17 goals during the run." },
+      { id: 18, title: "Most International Hat-Tricks (10)", cat: "International", year: "2013–2021", detail: "Guinness World Record for the most hat-tricks scored in men's international football." },
+      { id: 19, title: "Most Career Hat-Tricks by an Active Player (66)", cat: "Club & Leagues", year: "2008–2024", detail: "Recorded 66 official senior career hat-tricks across club and international football." },
+      { id: 20, title: "Highest Single-Season Saudi Pro League Goals (35)", cat: "Club & Leagues", year: "2023–24", detail: "Broke Abderrazak Hamdallah's record by scoring 35 goals in 31 Saudi Pro League matches." },
+      { id: 21, title: "Top Scorer in 4 Different National Leagues", cat: "Club & Leagues", year: "2008–2024", detail: "First footballer in history to win the Golden Boot in England, Spain, Italy, and Saudi Arabia." },
+      { id: 22, title: "Most UEFA Club Competition Goals (145)", cat: "UEFA & Europe", year: "2002–2022", detail: "All-time leading scorer across all official UEFA club competitions." },
+      { id: 23, title: "Most UEFA Club Competition Appearances (197)", cat: "UEFA & Europe", year: "2002–2022", detail: "All-time appearance leader in official UEFA club competitions." },
+      { id: 24, title: "Oldest Player to Score a World Cup Hat-Trick", cat: "International", year: "2018", detail: "Scored a hat-trick against Spain at age 33 years and 130 days in Sochi." },
+      { id: 25, title: "Most Consecutive Major International Tournaments Scored In (10)", cat: "International", year: "2004–2022", detail: "Scored in 5 Euros and 5 World Cups consecutively from Euro 2004 to World Cup 2022." },
+      { id: 26, title: "Most Ballon d'Or Nominations in History (18)", cat: "Guinness & Global", year: "2004–2022", detail: "Nominated for the Ballon d'Or a record 18 times across his illustrious career." },
+      { id: 27, title: "Most European Golden Shoes by a Portuguese Player (4)", cat: "UEFA & Europe", year: "2008–2015", detail: "Won the European Golden Shoe in 2007–08, 2010–11, 2013–14, and 2014–15." },
+      { id: 28, title: "Fastest Real Madrid Player to 50 La Liga Goals", cat: "Club & Leagues", year: "2011", detail: "Reached 50 La Liga goals in just 51 appearances." },
+      { id: 29, title: "Fastest Real Madrid Player to 100 La Liga Goals", cat: "Club & Leagues", year: "2012", detail: "Reached 100 La Liga goals in only 92 league matches." },
+      { id: 30, title: "Fastest Real Madrid Player to 200 La Liga Goals", cat: "Club & Leagues", year: "2014", detail: "Reached 200 La Liga goals in a record 178 appearances." },
+      { id: 31, title: "Fastest Real Madrid Player to 300 La Liga Goals", cat: "Club & Leagues", year: "2018", detail: "Reached 300 La Liga goals in just 286 appearances." },
+      { id: 32, title: "Most La Liga Hat-Tricks for Real Madrid (34)", cat: "Club & Leagues", year: "2009–2018", detail: "Scored 34 La Liga hat-tricks during his nine seasons in Spain." },
+      { id: 33, title: "First Player to Score Against All 19 La Liga Opponents in 1 Season", cat: "Club & Leagues", year: "2011–12", detail: "Found the net against every single opposing team in La Liga during the 2011–12 title-winning campaign." },
+      { id: 34, title: "Fastest Juventus Player to 100 Official Goals", cat: "Club & Leagues", year: "2021", detail: "Reached 100 goals for Juventus in just three seasons (131 games)." },
+      { id: 35, title: "Most Goals in a Single Juventus Season (37)", cat: "Club & Leagues", year: "2019–20", detail: "Broke Juventus' 86-year-old single-season scoring record across all competitions." },
+      { id: 36, title: "Consecutive Serie A Matches Scored In (11)", cat: "Club & Leagues", year: "2019–20", detail: "Equaled the all-time Serie A record by scoring in 11 straight league matches." },
+      { id: 37, title: "First Player to Reach 50+ Goals in PL, La Liga & Serie A", cat: "Club & Leagues", year: "2020", detail: "Unique milestone of scoring at least 50 league goals in England, Spain, and Italy." },
+      { id: 38, title: "Highest Official Leap Header in Serie A (2.56m)", cat: "Guinness & Global", year: "2019", detail: "Suspended in mid-air for 1.5 seconds against Sampdoria to head home at 2.56 meters." },
+      { id: 39, title: "Highest Recorded Header Goal in Football (2.93m)", cat: "Guinness & Global", year: "2013", detail: "Leapt 2.93 meters against Manchester United in the UCL Round of 16 at the Bernabéu." },
+      { id: 40, title: "Most FIFA Club World Cup Goals (7)", cat: "Club & Leagues", year: "2008–2017", detail: "All-time top goalscorer in FIFA Club World Cup history." },
+      { id: 41, title: "Only Player to Score a Hat-Trick in a Club World Cup Final", cat: "Club & Leagues", year: "2016", detail: "Scored a hat-trick against Kashima Antlers in the 2016 FIFA Club World Cup Final." },
+      { id: 42, title: "Most UEFA Champions League Free-Kick Goals (12)", cat: "UEFA & Europe", year: "2007–2016", detail: "All-time leading direct free-kick scorer in UEFA Champions League history." },
+      { id: 43, title: "Most UEFA Champions League Headers (25)", cat: "UEFA & Europe", year: "2007–2021", detail: "All-time leader in headed goals in UEFA Champions League history." },
+      { id: 44, title: "Most UEFA Champions League Brace/Multi-Goal Games (38)", cat: "UEFA & Europe", year: "2007–2021", detail: "Scored two or more goals in 38 separate Champions League fixtures." },
+      { id: 45, title: "Most UEFA Champions League Wins by a Player (115)", cat: "UEFA & Europe", year: "2003–2022", detail: "All-time leader in match victories in UEFA Champions League history." },
+      { id: 46, title: "Most UEFA Champions League Quarter-Final Goals (25)", cat: "UEFA & Europe", year: "2007–2019", detail: "Dominated the UCL Quarter-Final stage with 25 career goals." },
+      { id: 47, title: "Most UEFA Champions League Semi-Final Goals (13)", cat: "UEFA & Europe", year: "2009–2017", detail: "All-time top scorer in UEFA Champions League Semi-Finals." },
+      { id: 48, title: "Most Goals in a Single UCL Knockout Phase (10)", cat: "UEFA & Europe", year: "2016–17", detail: "Scored 10 goals from the Quarter-Finals to the Final in 2016–17." },
+      { id: 49, title: "Most Consecutive Calendar Years With 50+ Goals (7)", cat: "Guinness & Global", year: "2011–2017", detail: "Scored 50 or more official goals in seven consecutive calendar years." },
+      { id: 50, title: "Highest Calendar Year Goal Tally of Career (69)", cat: "Club & Leagues", year: "2013", detail: "Scored 69 goals in 59 appearances across 2013 to claim the Ballon d'Or." },
+      { id: 51, title: "Most Instagram Followers of Any Human (640M+)", cat: "Guinness & Global", year: "2024–2026", detail: "Most followed individual on Instagram globally." },
+      { id: 52, title: "Most Liked Athlete Photo in Instagram History", cat: "Guinness & Global", year: "2022", detail: "Over 42 million likes on his iconic Louis Vuitton chess campaign post." },
+      { id: 53, title: "Most Facebook Followers of Any Person (170M+)", cat: "Guinness & Global", year: "2024", detail: "Most followed individual on Facebook worldwide." },
+      { id: 54, title: "Most Followed Athlete on X / Twitter (113M+)", cat: "Guinness & Global", year: "2024", detail: "Most followed sports figure on X." },
+      { id: 55, title: "First Active Footballer to Reach $1 Billion Career Earnings", cat: "Guinness & Global", year: "2020", detail: "Recognized by Forbes as the first team-sport athlete to surpass $1 billion in career earnings." },
+      { id: 56, title: "Most El Clásico Away Goals at Camp Nou (12)", cat: "Club & Leagues", year: "2012–2017", detail: "Scored 12 goals away at Barcelona's Camp Nou, including 6 consecutive Clásico away games." },
+      { id: 57, title: "Most Consecutive El Clásico Games Scored In (6)", cat: "Club & Leagues", year: "2012", detail: "First player in history to score in six consecutive El Clásico fixtures." },
+      { id: 58, title: "All-Time Madrid Derby Top Scorer (22)", cat: "Club & Leagues", year: "2009–2018", detail: "Scored 22 goals against Atlético Madrid across all competitions." },
+      { id: 59, title: "First Premier League Player to Win All 4 Major Individual Awards", cat: "Club & Leagues", year: "2007–08", detail: "Won PFA Players' Player, PFA Young Player, FWA Footballer, and Premier League Player of the Season." },
+      { id: 60, title: "First Manchester United Ballon d'Or Winner in 40 Years", cat: "Club & Leagues", year: "2008", detail: "First United player since George Best (1968) to win the Ballon d'Or." },
+      { id: 61, title: "Most UEFA Team of the Year Selections (15)", cat: "UEFA & Europe", year: "2004–2020", detail: "Selected to the UEFA Team of the Year a record 15 times (14 consecutive)." },
+      { id: 62, title: "Most FIFPro World XI Selections (15)", cat: "Guinness & Global", year: "2007–2021", detail: "Named to the FIFA FIFPro World XI 15 times." },
+      { id: 63, title: "Most International Wins in Men's Football (132+)", cat: "International", year: "2024", detail: "Surpassed Sergio Ramos for the most international match victories in men's history." },
+      { id: 64, title: "Most UEFA Euro Qualifying Goals (41)", cat: "International", year: "2006–2023", detail: "All-time leading scorer in UEFA European Championship qualification." },
+      { id: 65, title: "Most FIFA World Cup Qualifying Goals in Europe (36)", cat: "International", year: "2004–2021", detail: "All-time leading European goalscorer in FIFA World Cup qualification." },
+      { id: 66, title: "First Player to Score 10+ Goals for 4 Different Clubs & Country", cat: "Guinness & Global", year: "2023", detail: "Achieved double-digit goals for Man Utd, Real Madrid, Juventus, Al-Nassr, and Portugal." },
+      { id: 67, title: "Most Penalties Scored in Football History (171+)", cat: "Guinness & Global", year: "2025", detail: "All-time leader in converted penalty kicks in official senior football." },
+      { id: 68, title: "Most Headed Goals in Modern Football History (155+)", cat: "Guinness & Global", year: "2025", detail: "Unmatched aerial dominance across 22+ seasons." },
+      { id: 69, title: "Fastest Goal in a UEFA Euro Match by Portugal (2nd Min)", cat: "International", year: "2012", detail: "Led Portugal to the Euro 2012 Semi-Finals as joint top scorer." },
+      { id: 70, title: "Oldest Player to Score a Brace in Saudi Pro League", cat: "Club & Leagues", year: "2025", detail: "Continued scoring braces past his 40th birthday." },
+      { id: 71, title: "Most Consecutive Seasons With 20+ League Goals (12)", cat: "Club & Leagues", year: "2009–2021", detail: "Scored 20 or more league goals in 12 straight European top-flight campaigns." },
+      { id: 72, title: "Most Consecutive Seasons With 30+ Club Goals (12)", cat: "Club & Leagues", year: "2009–2021", detail: "Averaged over 30 club goals every year for more than a decade." },
+      { id: 73, title: "Most UEFA Champions League Goals in a Calendar Year (19)", cat: "UEFA & Europe", year: "2017", detail: "Scored 19 UEFA Champions League goals in calendar year 2017." },
+      { id: 74, title: "Most Away Goals in UEFA Champions League History (63)", cat: "UEFA & Europe", year: "2007–2021", detail: "Scored 63 goals in hostile away European venues." },
+      { id: 75, title: "Most Home Goals in UEFA Champions League History (73)", cat: "UEFA & Europe", year: "2007–2021", detail: "Scored 73 goals in front of his home supporters in the UCL." },
+      { id: 76, title: "Most Goals Against a Single Opponent in UCL (10 vs Juventus)", cat: "UEFA & Europe", year: "2013–2018", detail: "Scored 10 goals in 7 UCL matches against Juventus before joining them." },
+      { id: 77, title: "First Player to Score in 10 Consecutive Away La Liga Games", cat: "Club & Leagues", year: "2014–15", detail: "Set an all-time La Liga away scoring streak." },
+      { id: 78, title: "Most 4-Goal & 5-Goal Hauls in Real Madrid History", cat: "Club & Leagues", year: "2010–2016", detail: "Scored 5 goals in a single match twice (vs Granada and Espanyol)." },
+      { id: 79, title: "Fastest 5-Goal Haul in La Liga History (62 Minutes)", cat: "Club & Leagues", year: "2015", detail: "Scored five goals against Espanyol in just 62 minutes." },
+      { id: 80, title: "Most Globe Soccer Best Men's Player Awards (6)", cat: "Guinness & Global", year: "2011–2019", detail: "Crowned Globe Soccer Player of the Century (2001–2020)." },
+      { id: 81, title: "Globe Soccer Player of the Century (2001–2020)", cat: "Guinness & Global", year: "2020", detail: "Honored in Dubai as the greatest footballer of the 21st century's first two decades." },
+      { id: 82, title: "Most Portugal Player of the Year Awards (11)", cat: "International", year: "2007–2022", detail: "Named Portuguese Footballer of the Year eleven times." },
+      { id: 83, title: "First Portuguese Player to Win the FIFA Puskás Award", cat: "Guinness & Global", year: "2009", detail: "Won the inaugural Puskás Award for his 40-yard rocket vs FC Porto." },
+      { id: 84, title: "Madeira International Airport Named After Him", cat: "Guinness & Global", year: "2017", detail: "Funchal's airport was officially renamed Cristiano Ronaldo International Airport." },
+      { id: 85, title: "First Active Footballer With a Dedicated Galaxy Named After Him", cat: "Guinness & Global", year: "2015", detail: "Astronomers named galaxy COSMOS Redshift 7 ('CR7') in his honor." },
+      { id: 86, title: "Most Goals After Turning 30 (460+ Goals)", cat: "Guinness & Global", year: "2015–2026", detail: "Scored more goals after his 30th birthday than most legendary strikers score in their entire careers." },
+      { id: 87, title: "Most International Goals After Turning 30 (83+ Goals)", cat: "International", year: "2015–2026", detail: "More international goals after age 30 than Pelé's entire international career total (77)." },
+      { id: 88, title: "Most UEFA Euro Assists (8)", cat: "International", year: "2004–2024", detail: "All-time joint leader in UEFA European Championship assists." },
+      { id: 89, title: "Most UEFA Euro Matches Played (30)", cat: "International", year: "2004–2024", detail: "First player to reach 30 appearances at UEFA European Championship finals." },
+      { id: 90, title: "Most International Opponents Scored Against (48 Nations)", cat: "International", year: "2004–2025", detail: "Scored international goals against 48 different national teams." },
+      { id: 91, title: "First Player to Score in 3 Consecutive UCL Semi-Final Ties", cat: "UEFA & Europe", year: "2012–2014", detail: "Scored against Bayern Munich and Borussia Dortmund in three straight UCL semi-finals." },
+      { id: 92, title: "Most Goals in UEFA Super Cup Finals (2)", cat: "UEFA & Europe", year: "2014", detail: "Scored both goals in Real Madrid's 2–0 victory over Sevilla in Cardiff." },
+      { id: 93, title: "Highest Goal-Per-Game Ratio in Real Madrid History (1.03)", cat: "Club & Leagues", year: "2009–2018", detail: "Only player with 100+ Real Madrid games to average more than 1 goal per match." },
+      { id: 94, title: "First Player to Score 60+ Goals in 4 Consecutive Seasons", cat: "Club & Leagues", year: "2011–2015", detail: "Netted 60, 55, 51, and 61 club goals across four straight seasons." },
+      { id: 95, title: "Most AFC Champions League Goals in Debut Campaign (6+)", cat: "Club & Leagues", year: "2023–24", detail: "Immediately dominated Asian continental football with Al-Nassr." },
+      { id: 96, title: "Only Player to Win League Title, Cup, Super Cup, MVP & Golden Boot in 3 Top Leagues", cat: "Club & Leagues", year: "2021", detail: "Completed the full domestic sweep in England, Spain, and Italy." },
+      { id: 97, title: "Most Career Official Appearances by an Outfield Player (1,260+)", cat: "Guinness & Global", year: "2002–2026", detail: "Unrivaled durability across club and international football." },
+      { id: 98, title: "Most Consecutive Years Nominated for FIFA Best / Ballon d'Or", cat: "Guinness & Global", year: "2004–2022", detail: "Nearly two uninterrupted decades among the world's elite." },
+      { id: 99, title: "Most Google-Searched Athlete in History", cat: "Guinness & Global", year: "2023", detail: "Confirmed by Google Trends as the most searched athlete in the 25-year history of Google." },
+      { id: 100, title: "The Eternal Benchmark of Human Athletic Longevity", cat: "Guinness & Global", year: "2002–2026", detail: "A living monument proving that obsession, self-love, and discipline can turn a mortal into a legend." }
+    ];
+
+    let filteredRecords = [...records100];
+    let currentRecordPage = 0;
+    const recordsPerPage = 10;
+
+    function renderRecordsGrid() {
+      const start = currentRecordPage * recordsPerPage;
+      const end = start + recordsPerPage;
+      const slice = filteredRecords.slice(start, end);
+      const totalPages = Math.max(1, Math.ceil(filteredRecords.length / recordsPerPage));
+
+      document.getElementById("records-grid").innerHTML = slice.map(rec => `
+        <div onclick="openRecordModal(${rec.id})" class="p-5 rounded-2xl border theme-border theme-bg-card hover:border-current cursor-pointer flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-widest theme-text-muted mb-2">
+              <span class="font-bold">#${String(rec.id).padStart(3, "0")}</span>
+              <span>${rec.year}</span>
+            </div>
+            <h3 class="font-display font-bold text-sm sm:text-base leading-snug group-hover:underline">${rec.title}</h3>
+            <div class="text-[11px] theme-text-muted mt-2">${rec.cat}</div>
+          </div>
+          <div class="mt-4 pt-3 border-t theme-border flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider">
+            <span>View Photo & Proof</span>
+            <span>↗</span>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("records-pagination-info").textContent =
+        `Slide ${currentRecordPage + 1} of ${totalPages} • Showing ${filteredRecords.length === 0 ? 0 : start + 1}–${Math.min(end, filteredRecords.length)} of ${filteredRecords.length}`;
+    }
+
+    function nextRecordPage() {
+      const totalPages = Math.max(1, Math.ceil(filteredRecords.length / recordsPerPage));
+      currentRecordPage = (currentRecordPage + 1) % totalPages;
+      renderRecordsGrid();
+    }
+
+    function prevRecordPage() {
+      const totalPages = Math.max(1, Math.ceil(filteredRecords.length / recordsPerPage));
+      currentRecordPage = (currentRecordPage - 1 + totalPages) % totalPages;
+      renderRecordsGrid();
+    }
+
+    function filterRecords(category) {
+      document.querySelectorAll(".rec-cat-btn").forEach(btn => {
+        if (btn.getAttribute("data-rcat") === category) {
+          btn.className = "rec-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider theme-invert cursor-pointer";
+        } else {
+          btn.className = "rec-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border theme-border theme-bg-card cursor-pointer";
+        }
+      });
+
+      document.getElementById("record-search").value = "";
+      filteredRecords = category === "ALL"
+        ? [...records100]
+        : records100.filter(r => r.cat === category);
+
+      currentRecordPage = 0;
+      renderRecordsGrid();
+    }
+
+    function searchRecords(query) {
+      const q = query.toLowerCase().trim();
+      filteredRecords = records100.filter(r =>
+        r.title.toLowerCase().includes(q) ||
+        r.detail.toLowerCase().includes(q) ||
+        r.cat.toLowerCase().includes(q)
+      );
+      currentRecordPage = 0;
+      renderRecordsGrid();
+    }
+
+    /* ========================================================================
+       10. UNIFIED MODAL CONTROLLER (FOR 12 MATCHES & 100 RECORDS)
+       ======================================================================== */
+    function openRecordModal(recordId) {
+      const idx = records100.findIndex(r => r.id === recordId);
+      const rec = records100[idx];
+      if (!rec) return;
+
+      document.getElementById("modal-badge").textContent = `WORLD RECORD #${String(rec.id).padStart(3, "0")} / 100`;
+      document.getElementById("modal-image").src = getVisualUrl(rec.id);
+      document.getElementById("modal-year").textContent = `Verified Era: ${rec.year}`;
+      document.getElementById("modal-title").textContent = rec.title;
+      document.getElementById("modal-subtitle").textContent = `${rec.cat} • Guinness & Official Archive`;
+      document.getElementById("modal-description").textContent = rec.detail;
+      document.getElementById("modal-stats-box").textContent = `Archive Certification: Official Senior Record #${rec.id} — Cristiano Ronaldo Flowery Football Universe.`;
+
+      document.getElementById("modal-prev-btn").onclick = () => {
+        const prevIdx = (idx - 1 + records100.length) % records100.length;
+        openRecordModal(records100[prevIdx].id);
+      };
+      document.getElementById("modal-next-btn").onclick = () => {
+        const nextIdx = (idx + 1) % records100.length;
+        openRecordModal(records100[nextIdx].id);
+      };
+
+      showModal();
+    }
+
+    function openMatchModal(matchIdx) {
+      const m = best12Matches[matchIdx];
+      if (!m) return;
+
+      document.getElementById("modal-badge").textContent = `ICONIC MATCH #${String(m.id).padStart(2, "0")} / 12`;
+      document.getElementById("modal-image").src = getVisualUrl(m.id + 2);
+      document.getElementById("modal-year").textContent = m.date;
+      document.getElementById("modal-title").textContent = m.title;
+      document.getElementById("modal-subtitle").textContent = `${m.comp} • ${m.score}`;
+      document.getElementById("modal-description").textContent = m.summary;
+      document.getElementById("modal-stats-box").textContent = `Match Telemetry: ${m.stats}`;
+
+      document.getElementById("modal-prev-btn").onclick = () => {
+        openMatchModal((matchIdx - 1 + best12Matches.length) % best12Matches.length);
+      };
+      document.getElementById("modal-next-btn").onclick = () => {
+        openMatchModal((matchIdx + 1) % best12Matches.length);
+      };
+
+      showModal();
+    }
+
+    function showModal() {
+      const modal = document.getElementById("archive-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeArchiveModal() {
+      const modal = document.getElementById("archive-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "archive-modal") closeArchiveModal();
+    }
+
+    /* ========================================================================
+       11. INITIALIZATION
+       ======================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderBio();
+      renderGoalsView("clubs");
+      renderAwards();
+      renderMatches();
+      renderThoughtSlide();
+      renderRecordsGrid();
+    });
+  </script>
+</body>
+</html>
